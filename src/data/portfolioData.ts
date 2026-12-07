@@ -141,10 +141,12 @@ export const sites: Site[] = [
   },
   {
     id: 'academia',
-    title: 'Academia',
+    title: 'PowerFit Academia',
     segment: 'Fitness',
-    description: 'Site para academia com modalidades, planos, horários e contato.',
+    description: 'Site de academia dark neon: abertura cinematográfica, faíscas que fogem do mouse, faixa cinética e calculadora de IMC que recomenda o treino.',
     icon: 'dumbbell',
+    url: 'https://powerfitoficial.netlify.app',
+    image: './assets/sites/academia.webp',
   },
   {
     id: 'ecommerce',

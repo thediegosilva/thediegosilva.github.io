@@ -16,7 +16,7 @@ const ICONS: Record<string, LucideIcon> = {
 const ACCENTS: Record<string, string> = {
   sorveteria: '247 56 121',
   pizzaria: '255 112 67',
-  academia: '16 217 160',
+  academia: '230 0 0', // vermelho da PowerFit
   ecommerce: '255 77 0', // laranja da VÉRTICE
 };
 
