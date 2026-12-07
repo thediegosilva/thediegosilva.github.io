@@ -15,7 +15,7 @@ export const personalInfo = {
   social: {
     github: 'https://github.com/thediegosilva',
     linkedin: 'https://www.linkedin.com/in/thediegosilva',
-    email: 'thediegosilva@engineer.com',
+    email: 'diegosilvacreatorr@gmail.com',
     whatsapp: '5521989139942', // DDI + DDD + número, só dígitos
     whatsappLabel: '(21) 98913-9942',
   },
