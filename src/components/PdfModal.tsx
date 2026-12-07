@@ -9,7 +9,7 @@ interface PdfModalProps {
 }
 
 const SUMMARY =
-  'Desenvolvedor Full-Stack apaixonado por transformar desafios complexos em sistemas modernos, ágeis e escaláveis. Experiência sólida no ecossistema JavaScript/TypeScript, construindo aplicações web ricas com React e backends eficientes com Node.js e Python. Familiaridade com ambiente Linux, automação de scripts, containers Docker e práticas de segurança de ponta.';
+  'Desenvolvedor Full-Stack graduado em Gestão de TI e pós-graduado em Engenharia de Software, que entrega produtos completos, do banco de dados à interface: modelagem com Prisma e PostgreSQL, APIs REST seguras, front-end em React/Next.js, apps em Flutter e deploy com Docker e CI. Construí e publiquei sistemas reais, como um e-commerce com checkout Stripe, um CRM SaaS multiempresa com 99 testes automatizados, um app de agendamento multiplataforma e uma suíte de 17 ferramentas de PDF usada em rotina real.';
 
 const COMPETENCIES = [
   'Desenvolvimento de SPAs e SSR de alta performance',
@@ -36,7 +36,11 @@ const SectionTitle: React.FC<{ icon: LucideIcon; children: React.ReactNode }> = 
   </h3>
 );
 
-/** Documento em PDF. "Salvar em PDF" usa a impressão do navegador (só este conteúdo é impresso — ver index.css). */
+/** Currículo em PDF (gerado por scripts/curriculo/gerar-pdf.mjs a partir de scripts/curriculo/curriculo.html). */
+const CV_URL = './curriculo-diego-oliveira-da-silva.pdf';
+const CV_FILENAME = 'Curriculo - Diego Oliveira da Silva.pdf';
+
+/** Prévia do currículo; o botão "Baixar PDF" entrega o arquivo pronto. */
 export const PdfModal: React.FC<PdfModalProps> = ({ onClose }) => (
   <Modal onClose={onClose} labelledBy="pdf-title" className="max-w-5xl">
     <div className="print-area overflow-y-auto overscroll-contain">
@@ -71,7 +75,7 @@ export const PdfModal: React.FC<PdfModalProps> = ({ onClose }) => (
                 { icon: FaWhatsapp, label: personalInfo.social.whatsappLabel, href: whatsappUrl },
                 { icon: Github, label: 'github.com/thediegosilva', href: personalInfo.social.github },
                 { icon: Linkedin, label: 'in/thediegosilva', href: personalInfo.social.linkedin },
-                { icon: MapPin, label: 'Brasil · Remoto ou presencial' },
+                { icon: MapPin, label: 'Rio de Janeiro · Remoto, híbrido ou presencial' },
               ].map(({ icon: Icon, label, href }) => {
                 const content = (
                   <>
@@ -201,15 +205,15 @@ export const PdfModal: React.FC<PdfModalProps> = ({ onClose }) => (
 
       {/* ===== Ações ===== */}
       <div className="sticky bottom-0 flex items-center justify-between gap-4 border-t border-white/[0.07] bg-[rgba(8,8,14,0.9)] px-7 py-4 backdrop-blur-xl sm:px-10 print:hidden">
-        <p className="hidden text-xs text-ink-subtle sm:block">Na janela que abrir, escolha “Salvar como PDF”.</p>
+        <p className="hidden text-xs text-ink-subtle sm:block">Currículo completo em PDF · 2 páginas</p>
         <div className="flex w-full gap-2 sm:w-auto">
           <button onClick={onClose} className="btn-glass btn-sm flex-1 sm:flex-none">
             <span>Fechar</span>
           </button>
-          <button onClick={() => window.print()} className="btn-primary btn-sm flex-1 sm:flex-none" data-magnetic="0.2">
+          <a href={CV_URL} download={CV_FILENAME} className="btn-primary btn-sm flex-1 sm:flex-none" data-magnetic="0.2">
             <Download size={15} />
-            <span>Salvar em PDF</span>
-          </button>
+            <span>Baixar PDF</span>
+          </a>
         </div>
       </div>
     </div>

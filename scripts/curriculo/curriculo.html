@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Currículo — Diego Oliveira da Silva</title>
+<!--
+  Fonte do currículo em PDF. Para gerar de novo:
+    node scripts/curriculo/gerar-pdf.mjs
+  Saída: public/curriculo-diego-oliveira-da-silva.pdf
+-->
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #0b1220;
+    --chip: #1c2433;
+    --ink: #111827;
+    --body: #374151;
+    --muted: #6b7280;
+    --green: #0f7b66;
+    --teal: #2dd4bf;
+    --blue: #1d6fb8;
+    --link: #2563eb;
+    --line: #e5e7eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: "Noto Sans", "Segoe UI", Arial, sans-serif; color: var(--body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    display: grid;
+    grid-template-columns: 67mm 1fr;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+  .page::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 67mm;
+    height: 4px;
+    background: linear-gradient(90deg, #0f8676, #2480ec);
+  }
+
+  /* ---------- barra lateral ---------- */
+  .side { background: var(--navy); color: #cbd5e1; padding: 15mm 8mm 10mm 9mm; font-size: 11.5px; }
+  .photo {
+    width: 43mm; height: 43mm;
+    margin: 0 auto 10mm;
+    border-radius: 50%;
+    padding: 3px;
+    background: #17495a;
+    box-shadow: 0 0 0 2px #1f5d70;
+  }
+  .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  .side h3 { font-size: 10.5px; letter-spacing: 0.22em; color: var(--teal); font-weight: 700; margin: 0 0 9px; }
+  .side section + section { margin-top: 18px; }
+  .contact { list-style: none; display: grid; gap: 7px; font-size: 11.5px; color: #e2e8f0; }
+  .contact li { display: flex; gap: 9px; align-items: flex-start; line-height: 1.4; }
+  .contact svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; stroke: var(--teal); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .group { margin-top: 10px; }
+  .group:first-of-type { margin-top: 0; }
+  .group h4 { font-size: 11px; color: #fff; font-weight: 700; margin-bottom: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chips span { font-size: 9.8px; color: #d1d5db; background: var(--chip); border: 1px solid #2b3445; border-radius: 999px; padding: 2px 8px; line-height: 1.5; }
+  .side p { line-height: 1.5; font-size: 11px; }
+  .side p + p { margin-top: 8px; }
+  .side strong { color: #fff; }
+  .side .sub { color: #94a3b8; display: block; }
+
+  /* ---------- conteúdo ---------- */
+  .main { padding: 15mm 11mm 10mm 12mm; font-size: 12.45px; line-height: 1.55; }
+  .name { font-size: 33px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; line-height: 1.1; }
+  .role { font-size: 16px; font-weight: 700; color: var(--green); margin-top: 6px; }
+  .stackline { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  .sec { margin-top: 16px; }
+  .sec-title {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.24em; color: var(--green);
+    padding-bottom: 5px; border-bottom: 1.5px solid var(--line); margin-bottom: 9px;
+  }
+  .sec-title::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+  .first { margin-top: 18px; }
+
+  .main p { text-align: justify; }
+  .main p + p { margin-top: 5px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; }
+  .stat b { display: block; font-size: 17px; color: var(--green); line-height: 1.3; }
+  .stat span { font-size: 9.8px; color: var(--muted); line-height: 1.4; display: block; }
+
+  .job { display: flex; justify-content: space-between; gap: 12px; }
+  .job h4 { font-size: 13.2px; color: var(--ink); font-weight: 700; line-height: 1.35; }
+  .job small { font-size: 10.5px; color: var(--muted); white-space: nowrap; margin-top: 2px; }
+
+  ul.bul { list-style: none; margin-top: 4px; }
+  ul.bul li { position: relative; padding-left: 15px; margin-top: 2px; }
+  ul.bul li::before { content: ""; position: absolute; left: 3px; top: 0.62em; width: 4.5px; height: 4.5px; border-radius: 50%; background: var(--green); }
+
+  .proj { margin-top: 10px; }
+  .proj:first-of-type { margin-top: 0; }
+  .proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .proj-head h4 { font-size: 13.2px; color: var(--ink); font-weight: 700; }
+  .proj-head h4 em { font-style: normal; font-weight: 400; color: var(--muted); }
+  .links { font-size: 10.5px; font-weight: 700; color: var(--link); white-space: nowrap; }
+  .tech { font-size: 10px; font-weight: 700; color: var(--green); margin-top: 1px; }
+  .others h5 { font-size: 13px; color: var(--ink); margin-top: 10px; }
+  .others b { color: var(--ink); }
+  .others a { color: var(--link); }
+  .main p.foot { margin-top: 12px; font-size: 10px; color: var(--muted); text-align: left; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PÁGINA 1 ======================= -->
+<div class="page">
+  <aside class="side">
+    <div class="photo"><img src="foto.jpg" alt="Diego Oliveira da Silva" /></div>
+
+    <section>
+      <h3>CONTATO</h3>
+      <ul class="contact">
+        <li><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:diegosilvacreatorr@gmail.com">diegosilvacreatorr@gmail.com</a></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><a href="https://wa.me/5521989139942">(21) 98913-9942</a></li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 9h3v11H4zM5.5 4.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10 9h3v1.6c.6-1 1.8-1.8 3.4-1.8 2.7 0 3.6 1.7 3.6 4.5V20h-3v-6c0-1.4-.4-2.4-1.8-2.4S13 12.7 13 14v6h-3z"/></svg><a href="https://www.linkedin.com/in/thediegosilva">linkedin.com/in/thediegosilva</a></li>
+        <li><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><a href="https://github.com/thediegosilva">github.com/thediegosilva</a></li>
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.5 2.7 3.8 6 3.8 9.5s-1.3 6.8-3.8 9.5c-2.5-2.7-3.8-6-3.8-9.5s1.3-6.8 3.8-9.5z"/></svg><a href="https://thediegosilva.github.io">thediegosilva.github.io</a></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Rio de Janeiro, RJ<br/>Remoto · Híbrido · Presencial</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>COMPETÊNCIAS</h3>
+      <div class="group"><h4>Front-end</h4><div class="chips"><span>React 18/19</span><span>Next.js 15/16</span><span>TypeScript</span><span>JavaScript</span><span>Tailwind CSS</span><span>HTML/CSS</span><span>Framer Motion</span><span>Radix UI</span></div></div>
+      <div class="group"><h4>Back-end</h4><div class="chips"><span>Node.js</span><span>NestJS</span><span>Express 5</span><span>APIs REST</span><span>Server Actions</span><span>Auth.js</span><span>Zod</span><span>Python</span></div></div>
+      <div class="group"><h4>Mobile</h4><div class="chips"><span>Flutter</span><span>Dart</span><span>Kotlin (Android)</span><span>Capacitor</span><span>PWA</span></div></div>
+      <div class="group"><h4>Dados</h4><div class="chips"><span>PostgreSQL</span><span>Prisma ORM</span><span>Redis</span><span>Modelagem relacional</span></div></div>
+      <div class="group"><h4>Segurança</h4><div class="chips"><span>Argon2id</span><span>2FA (TOTP)</span><span>JWT</span><span>RBAC</span><span>CSP</span><span>CSRF / IDOR</span><span>Rate limiting</span></div></div>
+      <div class="group"><h4>Qualidade e DevOps</h4><div class="chips"><span>Vitest</span><span>Playwright</span><span>Docker</span><span>GitHub Actions</span><span>CI/CD</span><span>Linux</span><span>Bash</span><span>Git</span></div></div>
+    </section>
+  </aside>
+
+  <main class="main">
+    <h1 class="name">Diego Oliveira da Silva</h1>
+    <p class="role">Desenvolvedor Full-Stack</p>
+    <p class="stackline">React · Next.js · TypeScript · Node.js · Flutter · PostgreSQL · Docker</p>
+
+    <section class="sec first">
+      <h2 class="sec-title">RESUMO PROFISSIONAL</h2>
+      <p>Desenvolvedor Full-Stack graduado em Gestão de TI e pós-graduado em Engenharia de Software, que entrega produtos completos, do banco de dados à interface: modelagem com Prisma e PostgreSQL, APIs REST seguras, front-end em React/Next.js, apps em Flutter e deploy com Docker e CI. Construí e publiquei sistemas reais, como um e-commerce com checkout Stripe, um CRM SaaS multiempresa com 99 testes automatizados, um app de agendamento multiplataforma e uma suíte de 17 ferramentas de PDF usada em rotina real.</p>
+      <p>Trabalho com foco em segurança, testes automatizados, acessibilidade e performance, e levo cuidado de produto para a interface: animações, microinterações e design responsivo que deixam o software agradável de usar.</p>
+      <div class="stats">
+        <div class="stat"><b>9</b><span>projetos<br/>publicados</span></div>
+        <div class="stat"><b>230+</b><span>testes<br/>automatizados</span></div>
+        <div class="stat"><b>17</b><span>ferramentas de<br/>PDF</span></div>
+        <div class="stat"><b>0</b><span>vulnerabilidades<br/>(npm audit)</span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-title">EXPERIÊNCIA</h2>
+      <div class="job"><h4>Desenvolvedor Full-Stack — Autônomo / Projetos independentes</h4><small>Rio de Janeiro · Remoto</small></div>
+      <ul class="bul">
+        <li>Planejei, desenvolvi e publiquei aplicações web e mobile completas (Netlify, Vercel, GitHub Pages), cuidando de arquitetura, banco de dados, API, interface, testes e deploy.</li>
+        <li>Entreguei um sistema de PDF para uma igreja com alto volume de documentos, trocando serviços pagos por uma solução gratuita, sem cadastro e com processamento local por privacidade.</li>
+        <li>Criei sites de alto padrão visual para os segmentos de gastronomia, fitness e moda, com motion design, responsividade e SEO.</li>
+        <li>Implementei pipelines de CI/CD com GitHub Actions e ambientes com Docker, mantendo testes automatizados como parte da entrega.</li>
+        <li>Automatizei rotinas em Linux com scripts Bash e Python (backups, configuração de ambiente e monitoramento).</li>
+      </ul>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-title">PROJETOS EM DESTAQUE</h2>
+      <div class="proj">
+        <div class="proj-head"><h4>VÉRTICE <em>— E-commerce full-stack</em></h4><span class="links"><a href="https://lojavertice.netlify.app">Site</a> · <a href="https://github.com/thediegosilva/vertice-ecommerce">Código</a></span></div>
+        <p class="tech">Next.js 15 · TypeScript · Prisma · PostgreSQL · Auth.js · Stripe · Redis · Tailwind</p>
+        <ul class="bul">
+          <li>Loja completa com busca ao vivo, filtros, variações de produto e estoque real, mais painel admin com dashboard, CRUD com upload e cupons.</li>
+          <li>Checkout em 3 etapas com Stripe Checkout, webhooks assinados, frete por CEP (ViaCEP) e preços sempre recalculados no servidor.</li>
+          <li>Segurança de produção: Argon2id, 2FA (TOTP), bloqueio após 5 tentativas, rate limiting com Redis, CSP com nonce e proteção contra CSRF e IDOR.</li>
+          <li>25 testes unitários e 11 E2E (Vitest e Playwright), com 0 vulnerabilidades no npm audit.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ======================= PÁGINA 2 ======================= -->
+<div class="page">
+  <aside class="side">
+    <section>
+      <h3>INTEGRAÇÕES</h3>
+      <div class="chips"><span>Stripe</span><span>Resend</span><span>Cloudinary</span><span>pdf-lib / PDF.js</span><span>ViaCEP</span><span>Vosk (voz offline)</span></div>
+    </section>
+
+    <section>
+      <h3>IDIOMAS</h3>
+      <p><strong>Português</strong> — nativo</p>
+      <p><strong>Inglês</strong> — em aprendizado</p>
+    </section>
+
+    <section>
+      <h3>FORMAÇÃO</h3>
+      <p><strong>Pós-graduação em Engenharia de Software</strong><span class="sub">Concluída</span></p>
+      <p><strong>Graduação em Gestão de Tecnologia da Informação</strong><span class="sub">Ensino superior completo</span></p>
+    </section>
+
+    <section>
+      <h3>DIFERENCIAIS</h3>
+      <p><strong>Código aberto:</strong> projetos públicos no GitHub com README completo, capturas de tela, testes e instruções de deploy.</p>
+      <p><strong>Produto e UX:</strong> interfaces com glassmorphism, micro-interações e animações a 60 fps, sempre acessíveis.</p>
+      <p><strong>Perfil:</strong> disciplina, aprendizado contínuo e postura analítica, com compromisso com privacidade e segurança.</p>
+    </section>
+  </aside>
+
+  <main class="main">
+    <section class="sec" style="margin-top:0">
+      <h2 class="sec-title">PROJETOS EM DESTAQUE (CONT.)</h2>
+
+      <div class="proj">
+        <div class="proj-head"><h4>AgendaÍ <em>— App de agendamento multiplataforma</em></h4><span class="links"><a href="https://github.com/thediegosilva/agendai">Código</a></span></div>
+        <p class="tech">Flutter · Dart · NestJS · TypeScript · Prisma · PostgreSQL · Docker</p>
+        <ul class="bul">
+          <li>App para barbearias, salões, estúdios e clínicas com um único código Flutter rodando no Android, na web e no desktop.</li>
+          <li>O cliente escolhe serviço, dia e horário num calendário e recebe a confirmação na hora; o dono acompanha agenda do dia, faturamento previsto, serviços e horário de funcionamento.</li>
+          <li>API em NestJS que calcula os horários livres com uma função pura e testada e impede reserva dupla em acessos simultâneos (transação com advisory lock no PostgreSQL); autenticação JWT com perfis.</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h4>Horizons CRM <em>— SaaS multiempresa</em></h4><span class="links"><a href="https://github.com/thediegosilva/horizons-crm">Código</a></span></div>
+        <p class="tech">Next.js 16 · React 19 · Express 5 · Prisma 7 · PostgreSQL 17 · Docker · CI</p>
+        <ul class="bul">
+          <li>CRM para pequenas empresas com clientes, catálogo, pedidos com baixa de estoque, financeiro, fluxo de caixa e relatórios com exportação CSV.</li>
+          <li>Isolamento de dados por empresa e controle de acesso por papéis (RBAC), com sessões em cookie httpOnly.</li>
+          <li>API REST com regras de negócio reais, validação compartilhada entre front-end e back-end e 99 testes automatizados.</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h4>FIN-Painel <em>— Ferramentas de PDF open source</em></h4><span class="links"><a href="https://pdfparajpg.netlify.app">Site</a> · <a href="https://github.com/thediegosilva/fin-painel">Código</a></span></div>
+        <p class="tech">Next.js 16 · React 19 · TypeScript · pdf-lib · PDF.js · Tailwind 4 · Playwright</p>
+        <ul class="bul">
+          <li>Criado para resolver uma demanda real de uma igreja, que processa grande volume de documentos e esbarrava nos limites de serviços pagos.</li>
+          <li>17 ferramentas (juntar, dividir, comprimir, converter, assinar, proteger), 13 delas 100% no navegador, sem upload, com arquivos de até 950 MB.</li>
+          <li>42 testes unitários e 53 E2E; tema claro/escuro, glassmorphism e animações guiadas pela rolagem em CSS.</li>
+        </ul>
+      </div>
+
+      <div class="others">
+        <h5>Outros projetos</h5>
+        <ul class="bul">
+          <li><b>DiegoVoiceCloud</b> (<a href="https://github.com/thediegosilva/DiegoVoiceCloud">código</a>) — assistente de voz com IA em Flutter para Android, iOS, Linux e Windows: conversa em tempo real, acorda pelo nome com a tela apagada (reconhecimento offline em serviço nativo Kotlin) e conecta aparelhos por rede cifrada com AES-256-GCM.</li>
+          <li><b>Portfólio pessoal</b> (<a href="https://thediegosilva.github.io">site</a>) — React, TypeScript, Vite, Tailwind e Framer Motion, com pré-renderização (SSR) para SEO, efeitos a 60 fps e deploy automático via GitHub Actions.</li>
+          <li><b>PowerFit Academia</b> (<a href="https://powerfitoficial.netlify.app">site</a>) — site de academia com abertura cinematográfica, partículas em canvas, faixa cinética que reage à rolagem e calculadora de IMC, em JavaScript puro.</li>
+          <li><b>Gelatto Sorvetes</b> (<a href="https://gelattosorvetes.netlify.app">site</a>) — site institucional com motion design e vídeos sincronizados com a rolagem.</li>
+          <li><b>SnapPDF</b> (<a href="https://github.com/thediegosilva/pdf-to-jpg">código</a>) — conversor de PDF para JPG web e Android (Capacitor), com processamento paralelo em lotes no próprio aparelho.</li>
+        </ul>
+      </div>
+
+      <p class="foot">Portfólio completo, demonstrações e código-fonte: thediegosilva.github.io · github.com/thediegosilva</p>
+    </section>
+  </main>
+</div>
+
+</body>
+</html>
