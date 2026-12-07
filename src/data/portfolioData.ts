@@ -111,17 +111,18 @@ export const projects: Project[] = [
     featured: true,
     highlights: ['Voz em tempo real', 'Acorda pelo nome (offline)', 'Fone Bluetooth: som e microfone', 'Câmera, fotos e documentos', 'Aparelhos conectados com AES-256', 'Histórico só no aparelho']
   },
+  // Compartimento 4 — ferramentas de PDF multiplataforma
   {
-    id: 'portfolio',
-    title: 'Portfólio',
-    description: 'Este site! Um portfólio pessoal e moderno para mostrar meus projetos, habilidades e contatos.',
-    longDescription: 'Desenvolvido do zero com React, TypeScript, Tailwind CSS e Framer Motion. Apresenta tema escuro de alto padrão, efeitos luminosos de neon azul/ciano, design responsivo fluido e microinterações imersivas.',
-    image: './assets/projects/portfolio.png',
-    tags: ['React', 'TypeScript', 'Tailwind', 'Framer Motion'],
-    liveUrl: 'https://thediegosilva.github.io',
-    githubUrl: 'https://github.com/thediegosilva/thediegosilva.github.io',
+    id: 'pdfpainel',
+    title: 'PDFPAINEL',
+    description: 'Ferramentas de PDF rápidas e privadas: juntar, dividir, assinar, proteger e converter, além de leitor de QR Code, sem enviar nada para a nuvem.',
+    longDescription: 'Plataforma de PDF com 19 ferramentas, 17 delas rodando direto no aparelho, então o arquivo do usuário não sai do celular ou do computador. O site em Next.js está no ar, e o app Flutter usa um único código para Android, iOS, Windows, macOS, Linux e web, com PDFium (pdfrx) e Syncfusion para gerar miniaturas, editar, proteger e converter PDFs. Tem leitor de PDF, leitor de QR Code pela câmera ou por foto (abre link, copia Pix e senha de Wi-Fi) e limpeza de metadados de fotos: remove GPS, aparelho e autor de JPG, PNG, WebP e GIF direto nos bytes, sem perder qualidade. Comprimir e Office para PDF usam uma API própria com Ghostscript e LibreOffice em Docker. A interface tem visual de streaming, com capas de cinema para cada ferramenta.',
+    image: './assets/projects/pdfpainel.webp',
+    tags: ['Flutter', 'Dart', 'Next.js', 'TypeScript', 'PDFium', 'Syncfusion', 'Docker'],
+    liveUrl: 'https://pdfparajpg.netlify.app',
+    githubUrl: 'https://github.com/thediegosilva/PDFPAINEL',
     featured: true,
-    highlights: ['Design Dark Neon exclusivo', 'Animações fluidas 60fps', 'Totalmente responsivo', 'Acessibilidade e SEO']
+    highlights: ['19 ferramentas, 17 no aparelho', 'Android, iOS, desktop e web', 'Leitor de QR Code (câmera ou print)', 'Limpa GPS e metadados de fotos', 'Leitor de PDF integrado', 'Testes automatizados']
   }
 ];
 
