@@ -36,26 +36,26 @@ export const whatsappUrl = `https://wa.me/${personalInfo.social.whatsapp}?text=$
 
 export const pillars: PillarCard[] = [
   {
-    title: 'Cristão',
-    subtitle: 'Fé, integridade e valores que guiam minha jornada diária',
-    iconName: 'cross',
+    title: 'Do início ao fim',
+    subtitle: 'Da ideia à publicação: interface, API, banco de dados e deploy',
+    iconName: 'rocket',
     accent: '#38bdf8'
   },
   {
-    title: 'Academia',
-    subtitle: 'Disciplina diária, foco constante e saúde para superar limites',
-    iconName: 'dumbbell',
+    title: 'Qualidade testada',
+    subtitle: 'Código organizado e testes automatizados nos principais projetos',
+    iconName: 'check',
     accent: '#00d2ff'
   },
   {
-    title: 'Tecnologia',
-    subtitle: 'Curiosidade insaciável e paixão por inovação e código limpo',
-    iconName: 'laptop',
+    title: 'Foco no usuário',
+    subtitle: 'Interfaces claras, rápidas e fáceis de usar no celular e no computador',
+    iconName: 'devices',
     accent: '#38bdf8'
   },
   {
-    title: 'Reservado',
-    subtitle: 'Segurança, postura analítica e compromisso com privacidade',
+    title: 'Segurança e privacidade',
+    subtitle: 'Dados protegidos e só o necessário coletado, desde o começo do projeto',
     iconName: 'shield',
     accent: '#00d2ff'
   }

@@ -1,18 +1,12 @@
 import React from 'react';
-import { Cloud, Cpu, Database, Dumbbell, Globe2, Laptop, Layers, Lock, Quote, ShieldCheck } from 'lucide-react';
+import { Cloud, Cpu, Database, Globe2, Layers, ListChecks, Lock, MonitorSmartphone, Quote, Rocket, ShieldCheck } from 'lucide-react';
 import { personalInfo, pillars } from '../data/portfolioData';
 import { Reveal } from '../components/ui/Reveal';
 import { SectionHeader } from '../components/ui/SectionHeader';
 
 type IconComponent = React.ComponentType<{ size?: number | string; className?: string }>;
 
-const CrossIcon: IconComponent = ({ size = 20, className }) => (
-  <svg width={size} height={size} className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden>
-    <path d="M12 3v18M7 8h10" />
-  </svg>
-);
-
-const PILLAR_ICONS: Record<string, IconComponent> = { cross: CrossIcon, dumbbell: Dumbbell, laptop: Laptop, shield: Lock };
+const PILLAR_ICONS: Record<string, IconComponent> = { rocket: Rocket, check: ListChecks, devices: MonitorSmartphone, shield: Lock };
 const SERVICE_ICONS = [Globe2, Layers, Database, Cloud, Cpu, ShieldCheck];
 const SPOTS = ['59 158 255', '139 92 246', '16 217 160', '34 211 238'];
 
