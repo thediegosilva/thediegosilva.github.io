@@ -15,7 +15,7 @@ export const personalInfo = {
   social: {
     github: 'https://github.com/thediegosilva',
     linkedin: 'https://www.linkedin.com/in/thediegosilva',
-    email: 'diegosilvacreatorr@gmail.com',
+    email: 'diegosilva.creatorr@gmail.com',
     whatsapp: '5521989139942', // DDI + DDD + número, só dígitos
     whatsappLabel: '(21) 98913-9942',
   },
@@ -116,8 +116,8 @@ export const projects: Project[] = [
     id: 'pdfpainel',
     title: 'PDFPAINEL',
     description: 'Ferramentas de PDF rápidas e privadas: juntar, dividir, assinar, proteger e converter, além de leitor de QR Code, sem enviar nada para a nuvem.',
-    longDescription: 'Plataforma de PDF com 19 ferramentas, 17 delas rodando direto no aparelho, então o arquivo do usuário não sai do celular ou do computador. O site em Next.js está no ar, e o app Flutter usa um único código para Android, iOS, Windows, macOS, Linux e web, com PDFium (pdfrx) e Syncfusion para gerar miniaturas, editar, proteger e converter PDFs. Tem leitor de PDF, leitor de QR Code pela câmera ou por foto (abre link, copia Pix e senha de Wi-Fi) e limpeza de metadados de fotos: remove GPS, aparelho e autor de JPG, PNG, WebP e GIF direto nos bytes, sem perder qualidade. Comprimir e Office para PDF usam uma API própria com Ghostscript e LibreOffice em Docker. A interface tem visual de streaming, com capas de cinema para cada ferramenta.',
-    image: './assets/projects/pdfpainel.webp',
+    longDescription: 'Plataforma de PDF com 19 ferramentas, 17 delas rodando direto no aparelho, então o arquivo do usuário não sai do celular ou do computador. O site em Next.js está no ar, e o app Flutter usa um único código para Android, iOS, Windows, macOS, Linux e web, com PDFium (pdfrx) e Syncfusion para gerar miniaturas, editar, proteger e converter PDFs. Tem leitor de PDF, leitor de QR Code pela câmera ou por foto (abre link, copia Pix e senha de Wi-Fi) e limpeza de metadados de fotos: remove GPS, aparelho, autor e certificados de origem de JPG, PNG, WebP e GIF direto nos bytes, sem perder qualidade. Comprimir e Office para PDF usam uma API própria com Ghostscript e LibreOffice em Docker. O app segue a mesma identidade visual do site, com temas claro e escuro e layout próprio para celular e computador.',
+    image: './assets/projects/pdfpainel-capa.webp',
     tags: ['Flutter', 'Dart', 'Next.js', 'TypeScript', 'PDFium', 'Syncfusion', 'Docker'],
     liveUrl: 'https://pdfparajpg.netlify.app',
     githubUrl: 'https://github.com/thediegosilva/PDFPAINEL',
