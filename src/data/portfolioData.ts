@@ -77,13 +77,13 @@ export const skills: Skill[] = [
 export const projects: Project[] = [
   // Compartimento 1 — projeto principal (app mobile + web)
   {
-    id: 'agendai',
-    title: 'AgendaÍ',
+    id: 'fluxo',
+    title: 'Fluxo',
     description: 'App de agendamento online para pequenos negócios: o cliente marca o horário pelo celular e o dono gerencia agenda, serviços e faturamento.',
     longDescription: 'Aplicativo full-stack para barbearias, salões, estúdios e clínicas, com um único código Flutter rodando no Android, na web e no desktop. O cliente busca o estabelecimento, escolhe serviço, dia e horário num calendário e recebe a confirmação na hora. O dono tem um painel com a agenda do dia, faturamento previsto, serviços e horário de funcionamento. A API em NestJS calcula os horários livres com uma função pura e testada, e impede reserva dupla mesmo com acessos simultâneos usando transação com advisory lock no PostgreSQL.',
-    image: './assets/projects/agendai.webp',
+    image: './assets/projects/fluxo-capa.webp',
     tags: ['Flutter', 'Dart', 'NestJS', 'TypeScript', 'Prisma', 'PostgreSQL', 'Docker'],
-    githubUrl: 'https://github.com/thediegosilva/agendai',
+    githubUrl: 'https://github.com/thediegosilva/fluxo',
     featured: true,
     highlights: ['Android, web e desktop', 'Sem reserva dupla (advisory lock)', 'Calendário de horários livres', 'Painel do dono com faturamento', 'Autenticação JWT com perfis', 'Testes unitários da disponibilidade']
   },
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     title: 'Horizons CRM',
     description: 'CRM comercial multiempresa (SaaS) para pequenas empresas: clientes, pedidos, estoque, financeiro e relatórios em um só lugar.',
     longDescription: 'Aplicação full-stack de ponta a ponta para gestão comercial. Cada empresa opera em um ambiente isolado, convida a equipe com papéis e permissões distintos e acompanha vendas, estoque e fluxo de caixa em um dashboard alimentado diretamente pelo banco de dados. API REST com regras de negócio reais, validação compartilhada entre front e back, testes automatizados e infraestrutura com Docker e CI.',
-    image: './assets/projects/horizons-crm-capa.webp',
+    image: './assets/projects/horizons-crm-capa-2.webp',
     tags: ['Next.js', 'React', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL', 'Docker'],
     githubUrl: 'https://github.com/thediegosilva/horizons-crm',
     featured: true,
@@ -105,7 +105,7 @@ export const projects: Project[] = [
     title: 'DiegoVoiceCloud',
     description: 'Assistente pessoal de voz com IA (Lexy e Diego): conversa em tempo real, acorda pelo nome com a tela apagada e conecta celular e PC com criptografia.',
     longDescription: 'Aplicativo Flutter para Android, iOS, Linux e Windows. A conversa por voz acontece em tempo real, com cancelamento de eco e interrupção. No Android, a IA acorda ao ouvir o próprio nome mesmo com a tela apagada, com reconhecimento offline (Vosk) em um serviço nativo em Kotlin, e o áudio é roteado como chamada para usar o som e o microfone do fone Bluetooth. Ela vê a câmera ao vivo, analisa fotos da galeria e documentos, controla o PC com confirmação para ações perigosas e conversa com as IAs dos seus outros aparelhos por uma rede própria cifrada com AES-256-GCM. O histórico fica salvo só no aparelho, com conversas fixadas, renomeadas e retomadas.',
-    image: './assets/projects/diegovoicecloud.webp',
+    image: './assets/projects/diegovoicecloud-capa.webp',
     tags: ['Flutter', 'Dart', 'Kotlin', 'Swift', 'Python', 'IA de voz', 'Criptografia'],
     githubUrl: 'https://github.com/thediegosilva/DiegoVoiceCloud',
     featured: true,
