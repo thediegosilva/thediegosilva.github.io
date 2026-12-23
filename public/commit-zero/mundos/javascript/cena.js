@@ -28,7 +28,7 @@ export class CenaCupula {
   }
   // O personagem escolhido no Linux corre aqui também, com os mesmos movimentos.
   async vestir(quem) {
-    const l = new GLTFLoader(), url = n => new URL(`../linux/jogadores/${n}.glb?v=102`, import.meta.url).href, [mov, { scene: m }] = await Promise.all([l.loadAsync(url('movimentos')), l.loadAsync(url(quem))]), ossos = {};
+    const l = new GLTFLoader(), url = n => new URL(`../linux/jogadores/${n}.glb?v=104`, import.meta.url).href, [mov, { scene: m }] = await Promise.all([l.loadAsync(url('movimentos')), l.loadAsync(url(quem))]), ossos = {};
     m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } if (o.isBone) ossos[o.name.replace('mixamorig', '')] = o; }); m.updateMatrixWorld(true); const alto = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3()).y || 1.6, k = ossos.Hips.position.y / mov.scene.getObjectByName('mixamorigHips').position.y;
     this.mix = new THREE.AnimationMixer(m); this.acoes = {}; for (const c of mov.animations) { if (!['idle_lant', 'correr_lant'].includes(c.name)) continue; const t = c.tracks.filter(t => ossos[t.name.split('.')[0].replace('mixamorig', '')] && (t.name.endsWith('.quaternion') || t.name === 'mixamorigHips.position')).map(t => { t = t.clone(); if (t.name.endsWith('.position')) t.values = t.values.map(v => v * k); return t; }); this.acoes[c.name] = this.mix.clipAction(new THREE.AnimationClip(c.name, c.duration, t)); }
     this.acoes.idle_lant.play(); this.acoes.correr_lant.play().setEffectiveWeight(0); this.corre = 0; m.scale.setScalar(1.3 / alto); m.position.y = -ALTO / 2; this.corpo.remove(this.reserva); this.corpo.add(m); this.pronto = true;

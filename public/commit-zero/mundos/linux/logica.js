@@ -1,11 +1,11 @@
 // Regras da fase Linux. Não depende de navegador: também roda nos testes em Node.
-import { CerebroVilao, Diretor, deContato } from './cerebro.js?v=102';
-import { T, MAPA, LARG, ALT, SALAS, ARMARIOS, PORTAS, FRAGMENTOS, SALVAMENTOS, PONTOS, donoDe } from './salas.js?v=102';
-import { Mente } from './mente.js?v=102';
-import { Mundo } from './mundo.js?v=102';
-import { Arquiteto } from './arquiteto.js?v=102';
-import { Estrategista } from './estrategista.js?v=102';
-import { AJUSTES } from './ajustes.js?v=102';
+import { CerebroVilao, Diretor, deContato } from './cerebro.js?v=104';
+import { T, MAPA, LARG, ALT, SALAS, ARMARIOS, PORTAS, FRAGMENTOS, SALVAMENTOS, PONTOS, donoDe } from './salas.js?v=104';
+import { Mente } from './mente.js?v=104';
+import { Mundo } from './mundo.js?v=104';
+import { Arquiteto } from './arquiteto.js?v=104';
+import { Estrategista } from './estrategista.js?v=104';
+import { AJUSTES } from './ajustes.js?v=104';
 
 export { T, MAPA, LARG, ALT, SALAS, ARMARIOS };
 export const centro = (c, l) => ({ x: (c + 0.5) * T, z: (l + 0.5) * T });

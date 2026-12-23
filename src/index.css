@@ -1112,6 +1112,8 @@
    (o pato nunca mexe no cursor; só circula numa camada por cima)
    ========================================================= */
 .pato-layer { position: fixed; inset: 0; z-index: 55; pointer-events: none; }
+/* vários toques seguidos no pato são para abrir o jogo, não para dar zoom nem selecionar */
+.pato, .pato-btn { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .pato {
   position: fixed;
   left: 0;

@@ -5,8 +5,8 @@
 // 12 aprendizagem: encerrar()    13 coletivo: Diretor.quadro (a rede do datacenter)  14 gerativo: planos sorteados + frase()
 // 15 supervisor: supervisionar()
 // Regra que nenhum cérebro quebra: ele só sabe onde o jogador está se VIU ou OUVIU. Previsão usa apenas o histórico.
-import { Crenca } from './crenca.js?v=102';
-import { T, LARG } from './salas.js?v=102';
+import { Crenca } from './crenca.js?v=104';
+import { T, LARG } from './salas.js?v=104';
 export const TATICAS = ['rondar', 'rastrear', 'interceptar', 'emboscar', 'vasculhar', 'esperar', 'enganar', 'atormentar', 'perseguir', 'espreitar', 'intimidar', 'flanquear', 'recuar'];
 export const deContato = t => TATICAS.indexOf(t) >= 8;
 const NF = 14, d2 = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), lim = (v, a, b) => Math.max(a, Math.min(b, v));

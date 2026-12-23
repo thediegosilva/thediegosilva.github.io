@@ -48,3 +48,16 @@
 @media (max-width: 520px) { .linha { flex-wrap: wrap; padding: 8px 8px 4px 12px; } .linha .nome { flex-basis: 100%; } .linha.acao { padding-block: 12px; } .linha input, .valor { flex: 1; width: auto; } .tela .miolo { gap: 10px; } }
 @media (max-height: 480px) { .tela .miolo, .guia { padding-top: 12px; gap: 6px; } .tela h1 { font-size: 28px; } .tela.curta h1 { font-size: 22px; margin: 0; } .item { min-height: 40px; padding: 5px 14px; font-size: 17px; } .lista { margin: 2px 0; gap: 1px; } .rodape { padding: 6px 0; gap: 2px; } .desc { font-size: 14px; } .toque .tela:not(.camada) .desc { display: none; } .cheia h2 { font-size: 19px; padding: 8px 0 2px; } .corpo { padding: 10px 0; } .tela { font-size: 15.5px; } }
 @media (prefers-reduced-motion: reduce) { .tela, .tela::before, .item.sel, .linha.sel { animation: none; } }
+/* Botões de ação no celular (Linux e Hacker): em arco, em volta do polegar direito. O de USAR é o maior e fica no canto. */
+.toque #botoes { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: block; width: 158px; height: 160px; pointer-events: none; }
+.toque #botoes button { position: absolute; display: grid; place-items: center; width: 66px; height: 66px; min-height: 0; padding: 0; border-radius: 50%; font-size: 12px; line-height: 1; letter-spacing: 0; color: #fff; background: rgba(16, 18, 26, .62); border: 2px solid rgba(255, 255, 255, .5); pointer-events: auto; touch-action: none; transition: transform .08s, background .08s; }
+.toque #botoes :is(#bPorta, #bUsar) { right: 0; bottom: 0; width: 84px; height: 84px; font-size: 16px; font-weight: 500; border-color: #fff; background: rgba(60, 64, 80, .72); }
+.toque #botoes #bAgachar { right: 92px; bottom: 2px; } .toque #botoes #bCorrer { right: 76px; bottom: 76px; } .toque #botoes :is(#bLuz, #bHack) { right: 2px; bottom: 94px; }
+.toque #botoes .ativo { background: #b3161b; border-color: #ffb3ae; } .toque #botoes .apertado, .toque #painelVigia .apertado { transform: scale(.92); background: rgba(235, 238, 248, .9); color: #101218; text-shadow: none; }
+.toque #botoes :is(#bPausa, #bTerm) { position: fixed; top: max(10px, env(safe-area-inset-top)); bottom: auto; right: max(14px, env(safe-area-inset-right)); width: 48px; height: 48px; font-size: 16px; } .toque #botoes #bTerm { right: calc(max(14px, env(safe-area-inset-right)) + 58px); width: 104px; border-radius: 24px; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .toque #botoes button { transition: none; } }
+/* O que a tela informa sai de baixo dos dedos: barras abaixo ou ao lado da pausa, nome da sala no alto, legenda entre os polegares. */
+.toque #hud #frags { top: 66px; right: 16px; } .toque #hud #frags + #barras, .toque #hud:has(#frags) #barras { top: 92px; right: 16px; } .toque #hud:not(:has(#frags)) #barras { right: calc(max(14px, env(safe-area-inset-right)) + 62px); }
+.toque #hud #sala { top: 44px; bottom: auto; left: 20px; } .toque #hud #legenda { left: 170px; right: 200px; bottom: 14px; }
+.toque #painelVigia #controles button, .toque #painelVigia #acoesCam button { min-height: 58px; padding-inline: 18px; border-radius: 12px; }
+@media (orientation: portrait) { .toque #hud:not(:has(#frags)) #objetivo { max-width: 34vw; } .toque #hud #legenda { left: 12px; right: 12px; bottom: 200px; } }

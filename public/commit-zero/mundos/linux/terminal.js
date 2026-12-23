@@ -1,6 +1,6 @@
 // O terminal do jogador: os comandos do jogo (portas, processos) por cima do shell de estudo (shell.js) e das aulas (aulas.js).
-import { Shell, CASA } from './shell.js?v=102';
-import { Professor, AULAS } from './aulas.js?v=102';
+import { Shell, CASA } from './shell.js?v=104';
+import { Professor, AULAS } from './aulas.js?v=104';
 const AJUDA = [
   ['ls', 'lista arquivos, portas e a direção delas (→)'],
   ['cd / cat / cp / mv / rm', 'entra na pasta, lê, copia, move, apaga'],

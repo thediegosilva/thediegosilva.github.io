@@ -1,5 +1,5 @@
 // O mapinha das câmeras: planta baixa em SVG (0 a 100 nos dois eixos), com botões por cima das salas.
-import { SALAS, VIGIA } from './planta.js?v=102';
+import { SALAS, VIGIA } from './planta.js?v=104';
 // Passagens [x, y, largura, altura]: seguem os caminhos que os personagens usam em logica.js.
 const PASSAGENS = [[12, 26, 8, 14], [46, 24, 8, 12], [80, 26, 8, 14], [28, 16, 6, 5], [30.5, 16, 4, 34], [28, 45, 9, 5], [29, 62, 42, 5], [46, 54, 8, 10], [28, 83, 10, 7], [62, 83, 10, 7]];
 const ret = ([x, y, w, h]) => `M${x} ${y}h${w}v${h}h${-w}z`, bola = (x, y, r, a = r) => `M${x - r} ${y}a${r} ${a} 0 1 0 ${2 * r} 0a${r} ${a} 0 1 0 ${-2 * r} 0`;

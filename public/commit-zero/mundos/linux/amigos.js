@@ -2,7 +2,7 @@
 // Modelos feitos por ferramentas/preparar-jogador.py, já com a mão esquerda fechada e o nó "Lanterna" no lugar. Aqui só entram o olhar e o pulso.
 import * as THREE from '../../vendor/three/three.module.js';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
-import { PERSONAGENS } from './grupo.js?v=102';
+import { PERSONAGENS } from './grupo.js?v=104';
 const suave = (a, b, k) => a + (b - a) * k, Y = new THREE.Vector3(0, 1, 0), GRAU = Math.PI / 180, PULSO = 80 * GRAU;
 // Metros por segundo que cada clipe anda na velocidade normal, no tamanho original da Anne (0,515 m de quadril).
 const PASSADA = { andar_lant: 0.75, correr_lant: 1.97, andar_agach_lant: 0.75 };
@@ -15,7 +15,7 @@ export class Amigos {
     if (!leve) { this.foco = new THREE.SpotLight(0xfff0d8, 0, 16, 0.5, 0.6, 1.5); cena.add(this.foco, this.foco.target); }
   }
   async carregar() {
-    const l = new GLTFLoader(), abrir = n => l.loadAsync(`jogadores/${n}.glb?v=102`), [mov, lamp, ...corpos] = await Promise.all(['movimentos', 'lanterna', ...PERSONAGENS.map(p => p.id)].map(abrir));
+    const l = new GLTFLoader(), abrir = n => l.loadAsync(`jogadores/${n}.glb?v=104`), [mov, lamp, ...corpos] = await Promise.all(['movimentos', 'lanterna', ...PERSONAGENS.map(p => p.id)].map(abrir));
     const quadril = mov.scene.getObjectByName('mixamorigHips').position.y; lamp.scene.traverse(o => { if (o.isMesh) { o.material.envMapIntensity = 0; o.material.color.setScalar(0.7); } });
     this.modelos = corpos.map(({ scene: m }) => {
       const ossos = {}, mix = new THREE.AnimationMixer(m), acoes = {}; m.rotation.y = Math.PI; // o modelo olha para +z; o jogo, para -z

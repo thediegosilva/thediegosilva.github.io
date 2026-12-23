@@ -1,9 +1,9 @@
-import { AULAS, PROVA, COMANDOS } from './niveis.js?v=102';
-import { CenaCobra } from './cena.js?v=102';
-import { Audio3D } from '../linux/audio.js?v=102';
-import { criarEditor } from '../estudo/editor.js?v=102';
-import { criarCurso } from '../estudo/curso.js?v=102';
-import { criarMenus } from '../menu/menu.js?v=102';
+import { AULAS, PROVA, COMANDOS } from './niveis.js?v=104';
+import { CenaCobra } from './cena.js?v=104';
+import { Audio3D } from '../linux/audio.js?v=104';
+import { criarEditor } from '../estudo/editor.js?v=104';
+import { criarCurso } from '../estudo/curso.js?v=104';
+import { criarMenus } from '../menu/menu.js?v=104';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), toque = matchMedia('(pointer: coarse)').matches || Q.has('toque'); document.body.classList.toggle('toque', toque);
 const som = new Audio3D(), FIM = AULAS.length, curso = criarCurso({ chave: 'python', AULAS, prova: 'Enfrentar a serpente gigante', abrir: (i, k) => { abrir(i, k); entrar(); } }), { feitas, proxima } = curso;
@@ -22,7 +22,7 @@ try { cena = new CenaCobra($('jogo'), { leve: toque }); } catch (e) { console.er
 // ---- O Python, num operário à parte. Se o código travar por 8 s, ele é trocado por um novo.
 let operario, vivo = false, espera = null;
 function ligar() {
-  vivo = false; botao(); operario = new Worker(new URL('operario.js?v=102', import.meta.url), { type: 'module' });
+  vivo = false; botao(); operario = new Worker(new URL('operario.js?v=104', import.meta.url), { type: 'module' });
   operario.onmessage = ({ data: d }) => { if (d.pronto) { vivo = true; botao(); } else if (d.falhou) { $('rodar').textContent = 'O Python não carregou. Recarregue'; console.error(d.falhou); } else if (d.id === pedido) { clearTimeout(espera); espera = null; botao(); d.quebrou ? falar(`O Python parou: ${d.quebrou}`, 'erro') : receber(d.r); } };
   operario.onerror = e => { console.error(e.message); $('rodar').textContent = 'O Python não carregou. Recarregue'; };
 }

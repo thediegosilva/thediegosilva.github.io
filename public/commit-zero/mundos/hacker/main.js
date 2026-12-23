@@ -1,10 +1,10 @@
-import { Periferia, K } from './logica.js?v=102';
-import { CenaHacker } from './cena.js?v=102';
-import { MAPA, LARG, ALT, T, TERMINAIS, SAIDA, PILHAS } from './planta.js?v=102';
-import { FALAS, sortear } from './falas.js?v=102';
-import { Audio3D, SUSTO } from '../linux/audio.js?v=102';
-import { criarMenus } from '../menu/menu.js?v=102';
-import { criarAlavanca } from '../menu/alavanca.js?v=102';
+import { Periferia, K } from './logica.js?v=104';
+import { CenaHacker } from './cena.js?v=104';
+import { MAPA, LARG, ALT, T, TERMINAIS, SAIDA, PILHAS } from './planta.js?v=104';
+import { FALAS, sortear } from './falas.js?v=104';
+import { Audio3D } from '../linux/audio.js?v=104';
+import { criarMenus } from '../menu/menu.js?v=104';
+import { criarAlavanca } from '../menu/alavanca.js?v=104';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), toque = matchMedia('(pointer: coarse)').matches || Q.has('toque'); document.body.classList.toggle('toque', toque);
 const ler = k => { try { return localStorage.getItem(k); } catch { return null; } }, guardar = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* modo privado */ } };
@@ -30,7 +30,7 @@ if (cena) Promise.race([document.fonts?.load('700 84px "Barlow Condensed"'), new
 function avisar(t, classe = '', seg = 4) { $('aviso').textContent = t; $('aviso').className = classe; $('aviso').style.opacity = 1; fimAviso = performance.now() + seg * 1000; }
 function travar() { if (!toque) { try { $('jogo').requestPointerLock()?.catch?.(() => {}); } catch { /* segue sem travar */ } } }
 
-let chuva = null; const vozes = FALAS.map(f => [f.id, fetch(new URL(`falas/${f.id}.mp3?v=102`, import.meta.url)).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null)]); // baixa já no menu, para a primeira fala não atrasar
+let chuva = null; const vozes = FALAS.map(f => [f.id, fetch(new URL(`falas/${f.id}.mp3?v=104`, import.meta.url)).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null)]); // baixa já no menu, para a primeira fala não atrasar
 function ligarSom() { som.iniciar(); som.pausar(false); if (!som.ctx || chuva) return; const s = som.fonteRuido(true), f = som.ctx.createBiquadFilter(), g = som.ctx.createGain(); f.type = 'highpass'; f.frequency.value = 2400; g.gain.value = 0.05; s.connect(f).connect(g).connect(som.mestre); s.start(); chuva = s;
   for (const [id, b] of vozes) b.then(b => b && som.ctx.decodeAudioData(b)).then(b => { if (b) som.gravados['fala_' + id] = b; }).catch(() => {}); }
 function continuar() { entrar(); if (jogo.invasao) abrirDeck(); else menus.lembrarMouse(avisar); }
@@ -56,7 +56,7 @@ const alavanca = toque ? criarAlavanca(55) : null;
 $('jogo').addEventListener('pointerdown', e => { if (toque && e.clientX < innerWidth * 0.45) alavanca.mover(e.clientX, e.clientY, e.clientX, e.clientY); if (toque) dedos.set(e.pointerId, { x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, anda: e.clientX < innerWidth * 0.45 }); });
 addEventListener('pointermove', e => { const d = dedos.get(e.pointerId); if (!d || modo !== 'jogo') return; if (!d.anda) girar((e.clientX - d.x) * 0.0055 * opcoes.sens, (e.clientY - d.y) * 0.0055 * opcoes.sens); else alavanca?.mover(d.x0, d.y0, e.clientX, e.clientY); d.x = e.clientX; d.y = e.clientY; });
 for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { if (dedos.get(e.pointerId)?.anda) alavanca?.soltar(); dedos.delete(e.pointerId); });
-$('bPausa').onclick = pausar; $('bUsar').onclick = $('deckSair').onclick = () => { if (modo === 'jogo') jogo.usar(); }; $('bHack').onclick = () => { if (modo === 'jogo') jogo.invadir(); }; $('bAgachar').onclick = () => { agacha = !agacha; }; $('bCorrer').onclick = () => { botao.corre = !botao.corre; $('bCorrer').classList.toggle('ativo', botao.corre); };
+$('bPausa').onclick = pausar; $('bUsar').onclick = $('deckSair').onclick = () => { if (modo === 'jogo') jogo.usar(); }; $('bHack').onclick = () => { if (modo === 'jogo') jogo.invadir(); }; $('bAgachar').onclick = () => { agacha = !agacha; if (agacha) { botao.corre = false; $('bCorrer').classList.remove('ativo'); } }; $('bCorrer').onclick = () => { botao.corre = !botao.corre; $('bCorrer').classList.toggle('ativo', botao.corre); };
 function entrada() {
   const t = c => +teclas.has(c), e = { frente: Math.max(t('KeyW'), t('ArrowUp')) - Math.max(t('KeyS'), t('ArrowDown')), lado: Math.max(t('KeyD'), t('ArrowRight')) - Math.max(t('KeyA'), t('ArrowLeft')), corre: teclas.has('ShiftLeft') || teclas.has('ShiftRight') || botao.corre };
   for (const d of dedos.values()) if (d.anda) { const x = (d.x - d.x0) / 55, y = (d.y - d.y0) / 55; if (Math.hypot(x, y) > 0.2) { e.lado = Math.max(-1, Math.min(1, x)); e.frente = Math.max(-1, Math.min(1, -y)); } }
@@ -116,7 +116,7 @@ const reagir = {
   terminal: () => { som.clique(true); abrirDeck(); }, certo: () => { som.tecla(); som.batida(640, 0.08, 0.12, 0, 'triangle', 660); pintarDeck(); }, erro: () => { som.negado(); avisar('Código errado. Fez barulho!', 'erro', 2.5); $('deck').classList.add('errou'); setTimeout(() => $('deck').classList.remove('errou'), 350); pintarDeck(); }, largou: () => { fecharDeck(); travar(); },
   hackeado: e => { fecharDeck(); travar(); som.ok(); som.desligar(); salvar(); avisar(e.faltam ? `Antena invadida. Falta${e.faltam > 1 ? 'm' : ''} ${e.faltam}. Progresso salvo.` : 'Três antenas invadidas. O portão norte abriu: corra para lá!', 'ok', 5); },
   pilha: () => { som.ok(); avisar('Mais 2 de bateria.', 'ok', 2); }, trancada: e => { som.negado(); avisar(`Portão bloqueado. Falta${e.faltam > 1 ? 'm' : ''} ${e.faltam} antena${e.faltam > 1 ? 's' : ''}.`, 'erro', 3); },
-  pego: e => { fecharDeck(); if (saidaVoz) saidaVoz.gain.value = 0; $('comoMorreu').textContent = e.laser ? 'O laser te derrubou' : 'O Insano Bot te pegou'; som.susto(opcoes.calmo); som.setTensao(0); $('dicaMorte').textContent = DICAS[(jogo.quedas - 1) % DICAS.length]; if (comecou()) salvar(); },
+  pego: e => { fecharDeck(); falar(R(e), 'pego'); $('comoMorreu').textContent = e.laser ? 'O laser te derrubou' : 'O Insano Bot te pegou'; som.murro(0); som.sustoReserva(opcoes.calmo); som.setTensao(0); $('dicaMorte').textContent = DICAS[(jogo.quedas - 1) % DICAS.length]; if (comecou()) salvar(); },
   venceu: () => { modo = 'fim'; som.setTensao(0); som.ok(); guardar('gdr.hacker.periferia.livre', '1'); guardar(SALVO, null); const s = Math.round(jogo.tempo); $('resultado').textContent = `${Math.floor(s / 60)} min ${s % 60} s, com ${jogo.quedas} queda${jogo.quedas === 1 ? '' : 's'}. As antenas agora transmitem para a Resistência.`; mostrar('fim'); if (document.pointerLockElement) document.exitPointerLock(); },
 };
 function pisou(r, d) { if (modo !== 'jogo') return; const v = Math.max(0, 1 - d / 26) ** 1.6; if (v < 0.01) return; som.passoBicudo(d, lado(r), r.anim === 'correr' ? 1.5 : 1.1); som.chapa(0.5 * v, lado(r), 0.55, 0.2); }
@@ -144,7 +144,7 @@ function quadro(agora) {
   requestAnimationFrame(quadro); const real = (agora - antes) / 1000, dt = Math.min(0.05, real); antes = agora; if (!pronta) return; const rodando = modo === 'jogo';
   if (rodando) { jogo.atualizar(dt, entrada()); tensao(dt); if (real < 0.5) cena.ajustarQualidade(real); } else if (modo === 'menu' && !comecou()) { const t = jogo.tempo; jogo.jogador.x = -99; jogo.atualizar(dt); jogo.tempo = t; }
   for (const e of jogo.eventos.splice(0)) if (modo !== 'menu') reagir[e.tipo]?.(e);
-  if (jogo.pego && modo === 'jogo' && jogo.pego.t > SUSTO) { modo = 'morte'; mostrar('morte'); if (document.pointerLockElement) document.exitPointerLock(); }
+  if (jogo.pego && modo === 'jogo' && jogo.pego.t > 1.25) { modo = 'morte'; mostrar('morte'); if (document.pointerLockElement) document.exitPointerLock(); }
   cena.desenhar(jogo, modo === 'pausa' ? 0 : dt, agora / 1000, { calmo: opcoes.calmo, menu: modo === 'menu', aoPisar: pisou }); if (rodando && modo === 'jogo') hud(agora / 1000);
 }
 if (cena) requestAnimationFrame(quadro);

@@ -1,9 +1,9 @@
 // O que os jogadores compartilham. Não depende de navegador: também roda nos testes em Node.
 // Quem criou a sala manda no mundo: roda o Dog, as portas, as luzes e os objetos. Os outros mandam o que fizeram e recebem o resultado.
 // O Dog tem um corpo e uma cabeça só: a cada momento ele caça UMA presa (`presa`), e os cérebros dele enxergam só ela (`com`).
-import { LARG, ALT, T } from './salas.js?v=102';
-import { PAREDES } from './mundo.js?v=102';
-import { AJUSTES } from './ajustes.js?v=102';
+import { LARG, ALT, T } from './salas.js?v=104';
+import { PAREDES } from './mundo.js?v=104';
+import { AJUSTES } from './ajustes.js?v=104';
 // Quem dá para jogar. O arquivo é jogadores/<id>.glb e a foto do menu, jogadores/<id>.webp (3 por 4).
 export const PERSONAGENS = [{ id: 'anne', nome: 'Anne' }, { id: 'lucas', nome: 'Lucas' }, { id: 'zoe', nome: 'Zoe' }, { id: 'mike', nome: 'Mike' }];
 export const VERSAO = 5, CORES = [0x5dffa0, 0xffb347, 0x6fb7ff, 0xff7ad9];

@@ -5,11 +5,11 @@
 //  decidir()   Utility AI: dá nota a cada opção e tenta da melhor para a pior
 //  executar()  árvore de ação: sequência de passos físicos, cada um com tempo, som e consequência
 // REGRAS DE OURO: x e z só mudam andando (nunca há salto de posição); parede só depois de quebrada; toda ação tem duração.
-import { T, LARG, VAOS, SALAS } from './salas.js?v=102';
-import { deContato } from './cerebro.js?v=102';
-import { PAREDES } from './mundo.js?v=102';
-import { paredeDe } from './estrategista.js?v=102';
-import { AJUSTES as K } from './ajustes.js?v=102';
+import { T, LARG, VAOS, SALAS } from './salas.js?v=104';
+import { deContato } from './cerebro.js?v=104';
+import { PAREDES } from './mundo.js?v=104';
+import { paredeDe } from './estrategista.js?v=104';
+import { AJUSTES as K } from './ajustes.js?v=104';
 const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), meio = (c, l) => ({ x: (c + 0.5) * T, z: (l + 0.5) * T }), chave = p => Math.floor(p.z / T) * LARG + Math.floor(p.x / T);
 
 export class Arquiteto {

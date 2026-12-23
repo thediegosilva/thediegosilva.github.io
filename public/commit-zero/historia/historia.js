@@ -1,7 +1,7 @@
 // História da temporada: 15 quadros parados, contados com câmera, luz e música (sem vídeo).
 // Cada arte tem um mapa de profundidade (img/<nome>-p.webp, 255 = perto): a câmera anda "dentro" da imagem.
 // Os tempos são compassos da trilha (2,4 s). Mudou a duração de um quadro? Mude também em ferramentas/gravar-historia.py.
-const C = 2.4, V = '?v=102', AQUI = import.meta.url, url = f => new URL(f + V, AQUI);
+const C = 2.4, V = '?v=104', AQUI = import.meta.url, url = f => new URL(f + V, AQUI);
 const ler = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const limitar = (v, a, b) => Math.max(a, Math.min(b, v)), suave = (a, b, v) => { v = limitar((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 

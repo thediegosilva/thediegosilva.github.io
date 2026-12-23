@@ -1,15 +1,15 @@
-import { Jogo, SALAS } from './logica.js?v=102';
-import { INTENCOES } from './mente.js?v=102';
-import { Terminal } from './terminal.js?v=102';
-import { Cena } from './cena.js?v=102';
-import { Audio3D, SUSTO } from './audio.js?v=102';
-import { Consultor } from './ia.js?v=102';
-import { Rede, limparCodigo } from './rede.js?v=102';
-import { Grupo, semear, PERSONAGENS } from './grupo.js?v=102';
-import { AJUSTES } from './ajustes.js?v=102';
-import { Microfone } from './microfone.js?v=102';
-import { criarMenus } from '../menu/menu.js?v=102';
-import { criarAlavanca } from '../menu/alavanca.js?v=102';
+import { Jogo, SALAS } from './logica.js?v=104';
+import { INTENCOES } from './mente.js?v=104';
+import { Terminal } from './terminal.js?v=104';
+import { Cena } from './cena.js?v=104';
+import { Audio3D, SUSTO } from './audio.js?v=104';
+import { Consultor } from './ia.js?v=104';
+import { Rede, limparCodigo } from './rede.js?v=104';
+import { Grupo, semear, PERSONAGENS } from './grupo.js?v=104';
+import { AJUSTES } from './ajustes.js?v=104';
+import { Microfone } from './microfone.js?v=104';
+import { criarMenus } from '../menu/menu.js?v=104';
+import { criarAlavanca } from '../menu/alavanca.js?v=104';
 
 const $ = id => document.getElementById(id);
 const toque = matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('toque');
@@ -342,7 +342,7 @@ function olharParaPorta(dt) {
 // ---- Sala: painel do menu, lista de jogadores e passos dos amigos
 // Escolha do personagem: na sala cada um é de uma pessoa só.
 for (const [i, p] of PERSONAGENS.entries()) {
-  const b = document.createElement('button'), f = new Image(), n = document.createElement('span'); b.type = 'button'; f.src = `jogadores/${p.id}.webp?v=102`; f.alt = ''; f.width = 600; f.height = 800; n.textContent = p.nome; b.append(f, n); $('fotos').append(b);
+  const b = document.createElement('button'), f = new Image(), n = document.createElement('span'); b.type = 'button'; f.src = `jogadores/${p.id}.webp?v=104`; f.alt = ''; f.width = 600; f.height = 800; n.textContent = p.nome; b.append(f, n); $('fotos').append(b);
   b.onclick = () => { quero = i; guardar('gdr.quem', p.id); if (grupo) grupo.jogarCom(i); elenco(); };
 }
 function elenco() {
