@@ -139,7 +139,7 @@ export const sites: Site[] = [
     tags: ['TypeScript', 'Vite', 'GSAP', 'Lenis', 'WebGL', 'Canvas 2D'],
     icon: 'ice-cream',
     url: 'https://gelattosorvetes.netlify.app',
-    image: './assets/sites/sorveteria.webp',
+    image: './assets/sites/sorveteria-2.webp',
   },
   {
     id: 'academia',
@@ -149,7 +149,7 @@ export const sites: Site[] = [
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Canvas 2D'],
     icon: 'dumbbell',
     url: 'https://powerfitoficial.netlify.app',
-    image: './assets/sites/academia.webp',
+    image: './assets/sites/academia-2.webp',
   },
   {
     id: 'ecommerce',
@@ -159,7 +159,7 @@ export const sites: Site[] = [
     tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Stripe'],
     icon: 'shopping-bag',
     url: 'https://lojavertice.netlify.app',
-    image: './assets/sites/vertice.webp',
+    image: './assets/sites/vertice-2.webp',
   },
 ];
 

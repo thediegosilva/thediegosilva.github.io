@@ -71,7 +71,7 @@ const SiteCard: React.FC<{ site: Site; accent: string }> = ({ site, accent }) =>
           </span>
         </div>
 
-        <div className="relative aspect-[16/11] overflow-hidden">
+        <div className="relative aspect-video overflow-hidden">
           {site.image ? (
             <img src={site.image} alt={`Prévia do site ${site.title}`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105" />
           ) : (
