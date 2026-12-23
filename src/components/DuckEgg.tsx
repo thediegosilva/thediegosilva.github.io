@@ -713,33 +713,25 @@ export const DuckEgg: React.FC = () => {
   const [status, setStatus] = useState('');
   const [gameOn, setGameOn] = useState(false);
   const [gameResult, setGameResult] = useState<{ r: GameResult; n: number } | null>(null);
-  const stopGame = useRef<(() => void) | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
 
-  // o jogo (duck-game.js) só é baixado aqui, no 7º clique
+  // 7º clique: abre o Commit Zero (public/commit-zero, copiado por scripts/trazer-commit-zero.sh).
+  // O minigame do pato (src/game) continua lá dentro, no mundo Game Dev.
   const startGame = useCallback(() => {
-    if (stopGame.current) return;
     setGameOn(true);
-    setStatus('Minigame aberto. Aperte Escape para sair.');
-    import('../game/duck-game.js')
-      .then(({ startDuckGame }) => {
-        stopGame.current = startDuckGame({
-          duckSpriteUrl: SPRITE_URL,
-          onExit: (r) => {
-            stopGame.current = null;
-            setGameOn(false);
-            setGameResult({ r, n: Date.now() });
-            setStatus('Minigame encerrado.');
-          },
-        });
-      })
-      .catch(() => {
-        // sem internet / falha ao baixar o jogo: o pato volta ao normal
-        setGameOn(false);
-        setGameResult({ r: 'saiu', n: Date.now() });
-      });
+    setStatus('Abrindo o jogo Commit Zero.');
+    window.location.href = `${import.meta.env.BASE_URL}commit-zero/`;
   }, []);
-  useEffect(() => () => stopGame.current?.(), []);
+  // voltou do jogo pelo botão Voltar: o navegador pode devolver a página como estava, então o pato precisa acordar
+  useEffect(() => {
+    const voltou = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      setGameOn(false);
+      setGameResult({ r: 'saiu', n: Date.now() });
+    };
+    window.addEventListener('pageshow', voltou);
+    return () => window.removeEventListener('pageshow', voltou);
+  }, []);
 
   // se a página foi recarregada com o pato solto, ele volta ("não adianta, eu volto")
   useEffect(() => {

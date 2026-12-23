@@ -1,0 +1,69 @@
+:root { --verde: #5dffa0; --vermelho: #ff4a4a; --texto: #dfe3ea; --mono: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #030306; color: var(--texto); font: 15px/1.5 var(--mono); }
+#jogo { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#medo, #filtro, #frestas { position: fixed; inset: 0; pointer-events: none; }
+#medo { opacity: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(140, 0, 0, .55)); }
+#filtro { background: repeating-linear-gradient(0deg, rgba(0,0,0,.13) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.6)); }
+#hud, #botoes { visibility: hidden; } .jogando #hud { visibility: visible; } .jogando.toque #botoes { visibility: visible; }
+#hud { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 1px 4px #000, 0 0 2px #000; user-select: none; }
+#objetivo { position: absolute; left: 20px; top: 16px; max-width: 60vw; } #frags { position: absolute; right: 20px; top: 16px; color: var(--verde); }
+#aviso { position: absolute; top: 17%; left: 50%; transform: translateX(-50%); width: min(90vw, 760px); text-align: center; font-size: 19px; opacity: 0; transition: opacity .35s; }
+.erro { color: var(--vermelho); } .ok { color: var(--verde); } .fraco { color: #98a0ad; }
+#mira { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: rgba(255,255,255,.55); }
+#dica { position: absolute; left: 50%; top: 57%; transform: translateX(-50%); white-space: nowrap; }
+#barras { position: absolute; right: 20px; bottom: 18px; display: grid; gap: 6px; font-size: 13px; }
+#barras label { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+#barras i { width: 130px; height: 6px; background: rgba(255,255,255,.16); } #barras b { display: block; height: 100%; background: #cfd6e2; } #barras b.baixo { background: var(--vermelho); }
+#terminal { position: fixed; left: 16px; bottom: 16px; width: min(720px, calc(100vw - 32px)); background: rgba(3, 9, 6, .86); border: 1px solid #235c3c; padding: 10px 14px; color: #b7f5cf; font-size: 14px; }
+#saida { height: min(210px, 32vh); overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+#linha { display: flex; gap: 8px; align-items: center; margin: 6px 0 0; } #prompt { color: var(--verde); white-space: nowrap; }
+#cmd { flex: 1; min-width: 0; font: inherit; color: #fff; background: none; border: 0; outline: 0; caret-color: var(--verde); } #terminal small { color: #7f9c8b; }
+#sugestoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } #sugestoes:empty { display: none; }
+#sugestoes button { font: inherit; font-size: 13px; min-height: 38px; color: var(--verde); background: #0b2216; border: 1px solid #235c3c; padding: 4px 10px; }
+:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; } #cmd:focus-visible { outline: 0; }
+kbd { font: inherit; color: #fff; background: #23252e; padding: 1px 7px; }
+#botoes { position: fixed; right: 12px; bottom: 12px; display: grid; grid-template-columns: repeat(2, 96px); gap: 8px; }
+#botoes button { font: inherit; font-size: 13px; height: 48px; color: #fff; background: rgba(20, 22, 30, .72); border: 1px solid rgba(255,255,255,.3); touch-action: manipulation; } #botoes .ativo { background: #b3161b; }
+.toque #barras { bottom: auto; top: 46px; } .toque #barras i { width: 80px; } .toque #objetivo { font-size: 13px; } .toque #frags { font-size: 13px; }
+.toque #terminal { left: 8px; right: 8px; bottom: auto; top: 110px; width: auto; } .toque #terminal small { display: none; } .toque #saida { height: 24vh; } .toque #terminal { font-size: 12px; } .toque #cmd { font-size: 16px; } .toque #aviso { font-size: 16px; }
+.toque.digitando #aviso { display: none; }
+body:not(.toque) #terminal { width: min(720px, calc(100vw - 270px)); }
+/* Armário por dentro: aço escuro com frestas na altura dos olhos */
+#frestas { visibility: hidden; background: linear-gradient(90deg, #050807 0 14%, transparent 14% 86%, #050807 86%), linear-gradient(#050807 0 20%, transparent 20% 80%, #050807 80%), repeating-linear-gradient(0deg, #070b0a 0 4.6vh, #1a2421 4.6vh 5vh, transparent 5vh 12vh); }
+.jogando.escondido #frestas { visibility: visible; }
+#legenda { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); width: min(620px, 60vw); text-align: center; font-size: 18px; opacity: 0; transition: opacity .3s; } #legenda.pensa { font-style: italic; color: #bcc6d6; }
+.digitando #legenda { bottom: auto; top: 28%; }
+#painel { position: absolute; left: 20px; top: 48px; margin: 0; padding: 10px 14px; max-width: min(560px, 60vw); white-space: pre-wrap; font: 12px/1.45 var(--mono); color: #b7f5cf; background: rgba(3, 9, 6, .8); border: 1px solid #235c3c; }
+.toque #legenda { left: 12px; right: 224px; width: auto; transform: none; bottom: 12px; font-size: 14px; } .toque.digitando #legenda { display: none; }
+#sala { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); white-space: nowrap; font-size: 15px; color: #98a0ad; opacity: 0; transition: opacity .6s; } .toque #sala { left: 12px; bottom: 52px; transform: none; } .digitando #sala { visibility: hidden; }
+
+#cheiro.n0 { background: #7c8a4a; } #cheiro.n1 { background: #b9c04a; } #cheiro.n2 { background: #e09a30; } #cheiro.n3 { background: var(--vermelho); } #linhaCheiro[hidden] { display: none; }
+#legenda { bottom: 20%; } .toque #legenda { bottom: 12px; } .toque #sala { bottom: 104px; }
+
+#tunel { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+
+/* Cooperativo */
+#coop { width: min(100%, 520px); } #coop button, #coop input { font: inherit; color: #fff; background: rgba(20, 21, 24, .8); border: 1px solid #70747d; padding: 9px 18px; min-height: 44px; } #coop button { cursor: pointer; } #coop button:hover { border-color: #fff; }
+#semSala, #entrarSala { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; } #codigo { width: 8.5em; text-align: center; text-transform: uppercase; letter-spacing: .15em; }
+#codigoSala { font-size: 40px; letter-spacing: .22em; padding-left: .22em; color: var(--verde); line-height: 1.3; user-select: text; } #jogadores { white-space: pre-line; margin: 10px 0; } #erroSala:empty, #estadoSala:empty { display: none; }
+#grupo { position: absolute; right: 20px; top: 40px; font-size: 13px; color: #98a0ad; white-space: pre-line; text-align: right; }
+
+/* Escolha do personagem */
+#fotos { display: grid; grid-template-columns: repeat(4, minmax(0, 150px)); gap: 10px; margin-top: 8px; } #elenco[hidden] { display: none; }
+#fotos button { font: inherit; font-size: 13px; color: var(--texto); background: #0a0b10; border: 2px solid #2a2d38; padding: 0 0 8px; cursor: pointer; overflow: hidden; } #fotos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; margin-bottom: 8px; filter: brightness(.7); }
+#fotos button:hover:not(:disabled) img, #fotos [aria-pressed=true] img { filter: none; } #fotos [aria-pressed=true] { border-color: #e6e8ec; color: #fff; background: #3a3c42; } #fotos button:disabled { cursor: not-allowed; opacity: .45; }
+@media (max-height: 800px) { #fotos { grid-template-columns: repeat(4, minmax(0, 86px)); } }
+@media (max-height: 480px) { #fotos { grid-template-columns: repeat(4, minmax(0, 54px)); margin-top: 2px; } }
+
+#editor { margin: 6px 0; } #editor b { color: var(--verde); } #editor textarea { display: block; width: 100%; margin: 6px 0; padding: 8px; font: inherit; font-size: 16px; line-height: 1.4; color: #fff; background: #04120a; border: 1px solid #235c3c; resize: vertical; }
+#editor button { font: inherit; min-height: 40px; margin-right: 8px; padding: 4px 14px; color: var(--verde); background: #0b2216; border: 1px solid #235c3c; cursor: pointer; } #linha[hidden] { display: none; }
+.treino #terminal { z-index: 6; inset: 4vh 4vw; width: auto; display: flex; flex-direction: column; background: #030a06; font-size: 16px; } .treino #terminal[hidden] { display: none; } .treino #saida { flex: 1; height: auto; min-height: 0; } .toque.treino #terminal { inset: 8px; font-size: 14px; } .toque.treino #saida { height: auto; }
+body.treino:not(.toque) #terminal { width: auto; }
+
+/* Celular deitado: o terminal sobe e cabe acima do teclado (--vv vem do main.js). */
+@media (orientation: landscape) and (max-height: 520px) {
+  .toque #terminal, .toque.treino #terminal { inset: 4px 8px auto; padding-top: 6px; padding-bottom: 6px; z-index: 6; } .toque #saida, .toque.treino #saida { flex: none; height: clamp(44px, calc(var(--vv, 100vh) - 122px), 190px); }
+  .toque #sugestoes { display: flex; flex-wrap: nowrap; overflow-x: auto; } .toque #sugestoes button { flex: none; } .toque.digitando #botoes, .toque.digitando #hud { visibility: hidden; }
+  .toque #editor textarea { height: clamp(52px, calc(var(--vv, 100vh) - 96px), 210px); } .toque #terminal:has(#editor:not([hidden])) :is(#saida, #sugestoes, #linha) { display: none; }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Periferia · Região do Hacker · Commit Zero</title>
+<meta name="description" content="Invada três antenas sem ser visto pelos Insano Bots de 3 metros.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307040f'/%3E%3Cpath d='M7 9l8 7-8 7M17 24h9' fill='none' stroke='%23ff4a4a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../linux/estilo.css?v=102"><link rel="stylesheet" href="estilo.css?v=102"><link rel="stylesheet" href="../menu/menu.css?v=102">
+</head>
+<body>
+<script src="../../girar.js?v=102"></script>
+<canvas id="jogo"></canvas><div id="medo"></div><div id="vinheta"></div><div id="dano"></div>
+<div id="hud">
+  <div id="objetivo"></div><div id="aviso" role="status"></div><div id="mira"></div><div id="fala" role="status"></div>
+  <div id="exposto"><span></span><i><b></b></i></div>
+  <div id="alvo" hidden><b></b><span></span></div><div id="dica"></div>
+  <canvas id="mapa" width="400" height="300" aria-hidden="true"></canvas>
+  <div id="barras"><div id="carga" aria-label="bateria do deck"></div><label>vida <i><b id="vida"></b></i></label><label>fôlego <i><b id="folego"></b></i></label></div>
+</div>
+<section id="deck" hidden aria-label="Invasão da antena"><p id="deckNome"></p><div id="ordem"></div><div id="grade"></div><p class="fraco" id="deckDica"></p><button id="deckSair">Largar (E)</button></section>
+<div id="botoes"><button id="bPausa" aria-label="Pausar">II</button><button id="bUsar">USAR</button><button id="bHack">INVADIR</button><button id="bCorrer">CORRER</button><button id="bAgachar">AGACHAR</button></div>
+<main id="menu" class="tela">
+  <div class="miolo"><p class="selo">REGIÃO DO HACKER</p><h1>PERIFERIA</h1>
+    <p class="intro">Invada as três antenas e saia pelo portão norte, sem ser visto pelos Insano Bots.</p><p id="semWebgl" class="erro" hidden>Este navegador não conseguiu iniciar o 3D (WebGL). Ative a aceleração de hardware ou tente outro navegador.</p>
+    <nav class="lista">
+      <button id="jogar" class="item" data-desc="Entra na Periferia. As antenas invadidas ficam salvas." disabled>Carregando...</button>
+      <button id="novo" class="item" data-desc="Apaga o progresso desta fase." hidden>Começar do zero</button>
+      <button class="item" data-abre="como" data-desc="Controles, invasão à distância e como escapar dos robôs.">Como jogar</button>
+      <button class="item" data-abre="opcoes" data-desc="Controles, vídeo, áudio e acessibilidade.">Opções</button>
+      <a class="item" href="../../#hacker" data-desc="Volta para a Região do Hacker.">Voltar ao mapa</a>
+    </nav></div>
+</main>
+<section id="como" class="tela camada longa" hidden role="dialog" aria-label="Como jogar"><div class="guia"><h2>COMO JOGAR</h2>
+  <p>Os robôs têm 3 metros: enxergam por cima das caixas e atiram laser dos olhos e das mãos. Eles não cabem nos becos.</p>
+  <ul class="teclas"><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>andar</span></li><li><kbd>Mouse</kbd><span>olhar</span></li><li><kbd>C</kbd><span>agachar (silencioso)</span></li><li><kbd>Shift</kbd><span>correr (faz barulho)</span></li><li><kbd>Q</kbd> ou clique<span>invadir o que está na mira</span></li><li><kbd>E</kbd><span>usar antena, pilha ou portão</span></li><li><kbd>1</kbd> a <kbd>9</kbd><span>códigos da antena</span></li><li><kbd>Esc</kbd><span>pausar</span></li></ul>
+  <p class="soToque">Lado esquerdo da tela anda, lado direito olha.</p>
+  <p>Invadir de longe gasta bateria: poste, alto-falante e câmera custam 1, robô custa 2. Pilhas verdes recarregam.</p>
+  <p>Quando um robô mira, corra para o lado: a mira trava um instante antes do tiro.</p></div></section>
+<main id="morte" class="tela" hidden><div class="miolo"><p class="selo" id="comoMorreu"></p><h1>GAME OVER</h1><p id="dicaMorte" class="intro"></p><nav class="lista"><button id="renascer" class="item" data-desc="Volta da última antena invadida.">Reconectar</button><button class="item" data-abre="opcoes" data-desc="Controles, vídeo, áudio e acessibilidade.">Opções</button><a class="item" href="../../#hacker" data-desc="As antenas invadidas ficam salvas.">Sair para o mapa</a></nav></div></main>
+<main id="fim" class="tela" hidden><div class="miolo"><p class="selo">ACESSO: ROOT</p><h1>PERIFERIA INVADIDA</h1><p id="resultado" class="intro"></p><nav class="lista"><a class="item" href="../../#hacker" data-desc="Volta para a Região do Hacker.">Voltar ao mapa</a><button id="denovo" class="item" data-desc="Começa a fase do zero.">Jogar de novo</button></nav></div></main>
+<noscript>Este jogo precisa de JavaScript.</noscript>
+<script type="module" src="main.js?v=102"></script>
+</body>
+</html>

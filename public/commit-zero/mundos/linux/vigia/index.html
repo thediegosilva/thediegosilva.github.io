@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vigília · Domínio do DevOps · Commit Zero</title>
+<meta name="description" content="Você, duas portas e oito câmeras. Aguente até as 6 da manhã.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307040f'/%3E%3Cpath d='M7 9l8 7-8 7M17 24h9' fill='none' stroke='%23ff4a4a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../estilo.css?v=102"><link rel="stylesheet" href="estilo.css?v=102"><link rel="stylesheet" href="../../menu/menu.css?v=102">
+</head>
+<body>
+<script src="../../../girar.js?v=102"></script>
+<canvas id="jogo"></canvas><div id="medo"></div>
+<div id="painelVigia">
+  <div id="topo"><b id="relogio">00:00</b><span id="qualNoite"></span></div>
+  <div id="energia"><span>bateria <b id="pct">100%</b></span><i id="uso" aria-label="consumo"></i></div>
+  <div id="aviso" role="status"></div>
+  <div id="controles">
+    <div class="par"><button data-porta="e"><kbd>A</kbd> Porta A</button><button data-luz="e"><kbd>Q</kbd> Luz A</button></div>
+    <button id="bCam"><kbd>Espaço</kbd> Câmeras</button>
+    <div class="par"><button data-porta="d"><kbd>D</kbd> Porta B</button><button data-luz="d"><kbd>E</kbd> Luz B</button></div>
+  </div>
+  <div id="monitor" hidden>
+    <p id="nomeCam"></p><p id="rec">REC</p>
+    <div id="mapa"></div>
+    <div id="acoesCam"><button id="bSirene"></button><button id="bFechar"><kbd>Espaço</kbd> Fechar câmeras</button></div>
+  </div>
+  <button id="bPausa" aria-label="Pausar">II</button>
+</div>
+<main id="menu" class="tela">
+  <div class="miolo"><p class="selo">DOMÍNIO DO DEVOPS</p><h1>VIGÍLIA</h1>
+    <p id="intro" class="intro">Aguente da meia-noite às 6h. A bateria não dá para deixar tudo fechado.</p><p id="semWebgl" class="erro" hidden>Este navegador não conseguiu iniciar o 3D (WebGL). Ative a aceleração de hardware ou tente outro navegador.</p>
+    <div id="noites"></div>
+    <nav class="lista">
+      <button id="jogar" class="item" data-desc="Você, duas portas e oito câmeras." disabled>Carregando...</button>
+      <button class="item" data-abre="como" data-desc="Quem vem atrás de você e como parar cada um.">Como sobreviver</button>
+      <button class="item" data-abre="opcoes" data-desc="Vídeo, áudio e acessibilidade.">Opções</button>
+      <a class="item" href="../../../#devops" data-desc="Volta para o Domínio do DevOps.">Voltar ao mapa</a>
+    </nav><p class="fraco">Contém sustos e luzes piscando. Melhor com fone.</p></div>
+</main>
+<section id="como" class="tela camada longa" hidden role="dialog" aria-label="Como sobreviver"><div class="guia"><h2>COMO SOBREVIVER</h2>
+  <ul id="quem">
+    <li><b>Bicudo</b> Vem andando até a porta. Acenda a luz do corredor para conferir. Se ele estiver lá, feche.</li>
+    <li><b>Dog</b> Só anda quando você não olha para ele na câmera. Escute o rosnado. A sirene não assusta ele.</li>
+    <li><b>Rato</b> Rói os cabos dos Geradores e gasta sua bateria. Use a sirene na câmera de lá, ou ele corre para uma porta.</li>
+  </ul>
+  <ul class="teclas"><li><kbd>Q</kbd><kbd>E</kbd><span>luz do corredor A e B</span></li><li><kbd>A</kbd><kbd>D</kbd><span>porta A e B</span></li><li><kbd>Espaço</kbd><span>abrir e fechar as câmeras</span></li><li><kbd>F</kbd><span>sirene (na câmera dos Geradores)</span></li><li><kbd>Esc</kbd><span>pausar</span></li></ul></div></section>
+<main id="morte" class="tela" hidden><div class="miolo"><p class="selo" id="matou"></p><h1>GAME OVER</h1><p id="dicaMorte" class="intro"></p><nav class="lista"><button id="denovoNoite" class="item" data-desc="Recomeça esta noite à meia-noite.">Tentar de novo</button><button class="item" data-abre="como" data-desc="Quem vem atrás de você e como parar cada um.">Como sobreviver</button><a class="item" href="../../../#devops" data-desc="As noites vencidas ficam salvas.">Sair para o mapa</a></nav></div></main>
+<main id="fim" class="tela" hidden><div class="miolo"><p class="selo">EXIT 0</p><h1>06:00</h1><p id="resultado" class="intro"></p><nav class="lista"><button id="proxima" class="item" data-desc="Eles ficam mais rápidos.">Próxima noite</button><a class="item" href="../../../#devops" data-desc="As noites vencidas ficam salvas.">Voltar ao mapa</a></nav></div></main>
+<noscript>Este jogo precisa de JavaScript.</noscript>
+<script type="module" src="main.js?v=102"></script>
+</body>
+</html>

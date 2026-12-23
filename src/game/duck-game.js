@@ -348,7 +348,7 @@ const saveRecord = (r) => {
 export function startDuckGame({
   duckSpriteUrl,
   bossSpriteUrl = `${import.meta.env?.BASE_URL ?? './'}assets/pato/crazyboss.png`,
-  musicUrls = ['boss2.mp3', 'boss2.mp3', 'boss3.mp3'].map((f) => `${import.meta.env?.BASE_URL ?? './'}assets/pato/${f}`),
+  musicUrls = ['penas-de-aco.mp3', 'penas-de-aco.mp3', 'boss3.mp3'].map((f) => `${import.meta.env?.BASE_URL ?? './'}assets/pato/${f}`),
   bgVideoUrls = BG_VIDEOS.map((f) => `${import.meta.env?.BASE_URL ?? './'}assets/pato/${f}`),
   bgPosterUrls = BG_VIDEOS.map((f) => `${import.meta.env?.BASE_URL ?? './'}assets/pato/${f.replace('.mp4', '.webp')}`),
   actorUrls = ACTORS.map((a) => `${import.meta.env?.BASE_URL ?? './'}assets/pato/${a.file}`),
@@ -400,7 +400,7 @@ export function startDuckGame({
       <p class="duck-game__title"></p>
       <p class="duck-game__sub"></p>
       <p class="duck-game__stats"></p>
-      <p class="duck-game__credit">♪ Música: “Stone Cold Sword Fighters” — Yimy</p>
+      <p class="duck-game__credit">♪ Chefes 1 e 2: “Penas de Aço”, trilha original do jogo</p>
       <div class="duck-game__actions">
         <button type="button" data-again>Jogar de novo</button>
         <button type="button" data-leave>Sair</button>

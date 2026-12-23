@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Cúpula · Reino do JavaScript · Commit Zero</title>
+<meta name="description" content="Corra, pule e reescreva as regras do mundo com JavaScript de verdade.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307040f'/%3E%3Cpath d='M7 9l8 7-8 7M17 24h9' fill='none' stroke='%234d9bff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../estudo/estudo.css?v=102"><link rel="stylesheet" href="estilo.css?v=102"><link rel="stylesheet" href="../menu/menu.css?v=102">
+</head>
+<body>
+<script src="../../girar.js?v=102"></script>
+<div id="fundo" aria-hidden="true"></div>
+<div id="area"><canvas id="jogo" tabindex="0" aria-label="O jogo. Setas para correr, Espaço para pular."></canvas><canvas id="regua" aria-hidden="true"></canvas>
+  <div id="placar"><span id="regras" aria-label="Regras do mundo"></span><span id="onde2"></span></div><p id="foco"></p><code id="objeto" hidden></code>
+  <div id="toques"><button id="tE" aria-label="Correr para a esquerda">◀</button><button id="tD" aria-label="Correr para a direita">▶</button><button id="tP">Pular</button></div><p id="aviso" role="status"></p>
+</div>
+<section id="painel" aria-label="Aula">
+  <header><button id="bPausa" aria-label="Pausar">II</button><div><small id="onde"></small><h1 id="titulo"></h1></div></header>
+  <p id="texto"></p>
+  <details id="comandos"><summary>Comandos do mundo</summary><dl></dl></details>
+  <div id="editor"><pre id="linhas" aria-hidden="true"></pre><div id="folha"><pre id="cores" aria-hidden="true"></pre><textarea id="codigo" aria-label="Seu código em JavaScript" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off"></textarea></div></div>
+  <div id="atalhos"></div>
+  <pre id="saida" role="log" aria-label="Resultado"></pre>
+  <footer><button id="rodar">Rodar</button><button id="bDica">Dica</button><button id="bZerar">Recomeçar</button></footer>
+</section>
+<main id="menu" class="tela">
+  <div class="miolo"><p class="selo">REINO DO JAVASCRIPT</p><h1>A CÚPULA</h1>
+    <p class="intro">Nenhuma saída se alcança do jeito normal. Reescreva as regras do mundo em JavaScript de verdade, depois corra e pule.</p><p id="semWebgl" class="erro" hidden>Este navegador não conseguiu iniciar o 3D (WebGL). Ative a aceleração de hardware ou tente outro navegador.</p>
+    <nav class="lista">
+      <button id="jogar" class="item" data-desc="Começa do zero, sem precisar saber nada.">Começar</button>
+      <button class="item" data-abre="aulas" data-desc="Escolha uma aula ou vá direto para a prova.">Aulas</button>
+      <button class="item" data-abre="como" data-desc="Como escrever e rodar o código.">Como jogar</button>
+      <button class="item" data-abre="opcoes" data-desc="Vídeo, áudio e acessibilidade.">Opções</button>
+      <a class="item" href="../../#javascript" data-desc="Volta para o Reino do JavaScript.">Voltar ao mapa</a>
+    </nav></div>
+</main>
+<section id="aulas" class="tela camada longa" hidden role="dialog" aria-label="Aulas"><div class="guia"><h2>AULAS</h2><div id="lista"></div></div></section>
+<section id="como" class="tela camada longa" hidden role="dialog" aria-label="Como jogar"><div class="guia"><h2>COMO JOGAR</h2>
+  <p>Chegue até a luz. O caminho sempre está quebrado: conserte no código, aperte Rodar e jogue.</p>
+  <p>Passe o mouse numa plataforma (ou toque nela) para ver o objeto dela. Os números na borda são o x e o y que você usa no código.</p>
+  <p>Cada aula tem três passos: ver funcionando, completar e escrever sozinho. Se der erro, o jogo mostra a linha e explica em português.</p>
+  <ul class="teclas"><li><kbd>←</kbd><kbd>→</kbd><span>correr</span></li><li><kbd>Espaço</kbd><span>pular</span></li><li><kbd>E</kbd><span>editar o código</span></li><li><kbd>Ctrl</kbd><kbd>Enter</kbd><span>rodar</span></li><li><kbd>R</kbd><span>recomeçar a fase</span></li><li><kbd>Esc</kbd><span>sair do código ou pausar</span></li></ul></div></section>
+<main id="fim" class="tela" hidden><div class="miolo"><p class="selo">PROCESS FINISHED WITH EXIT CODE 0</p><h1>JAVASCRIPT LIBERTADO</h1><p id="resultado" class="intro"></p><nav class="lista"><a class="item" href="../../#javascript" data-desc="Volta para o Reino do JavaScript.">Voltar ao mapa</a><button class="item" data-abre="aulas" data-desc="Rever qualquer aula.">Aulas</button><button id="deNovo" class="item" data-desc="Volta ao seu programa.">Ver meu programa</button></nav></div></main>
+<noscript>Este jogo precisa de JavaScript.</noscript>
+<script type="module" src="main.js?v=102"></script>
+</body>
+</html>

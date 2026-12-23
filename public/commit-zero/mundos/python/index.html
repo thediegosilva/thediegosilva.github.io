@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Torre da Serpente · Reino do Python · Commit Zero</title>
+<meta name="description" content="Guie a cobra escrevendo Python de verdade e vença a serpente gigante.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307040f'/%3E%3Cpath d='M7 9l8 7-8 7M17 24h9' fill='none' stroke='%234d9bff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../estudo/estudo.css?v=102"><link rel="stylesheet" href="estilo.css?v=102"><link rel="stylesheet" href="../menu/menu.css?v=102">
+</head>
+<body>
+<script src="../../girar.js?v=102"></script>
+<div id="fundo" aria-hidden="true"></div>
+<div id="area"><canvas id="jogo"></canvas>
+  <div id="placar"><b id="testes" aria-label="Testes"></b><span id="frutas"></span></div><p id="aviso" role="status"></p>
+</div>
+<section id="painel" aria-label="Aula">
+  <header><button id="bPausa" aria-label="Pausar">II</button><div><small id="onde"></small><h1 id="titulo"></h1></div></header>
+  <p id="texto"></p>
+  <details id="comandos"><summary>Comandos da cobra</summary><dl></dl></details>
+  <div id="editor"><pre id="linhas" aria-hidden="true"></pre><div id="folha"><pre id="cores" aria-hidden="true"></pre><textarea id="codigo" aria-label="Seu código em Python" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off"></textarea></div></div>
+  <div id="atalhos"></div>
+  <pre id="saida" role="log" aria-label="Resultado"></pre>
+  <footer><button id="rodar" disabled>Ligando o Python...</button><button id="bDica">Dica</button><button id="bZerar">Recomeçar</button></footer>
+</section>
+<main id="menu" class="tela">
+  <div class="miolo"><p class="selo">REINO DO PYTHON</p><h1>TORRE DA SERPENTE</h1>
+    <p class="intro">Você não controla a cobra com as setas: você escreve o programa que guia ela. É Python de verdade.</p><p id="semWebgl" class="erro" hidden>Este navegador não conseguiu iniciar o 3D (WebGL). Ative a aceleração de hardware ou tente outro navegador.</p>
+    <nav class="lista">
+      <button id="jogar" class="item" data-desc="Começa do zero, sem precisar saber nada.">Começar</button>
+      <button class="item" data-abre="aulas" data-desc="Escolha uma aula ou vá direto para a prova.">Aulas</button>
+      <button class="item" data-abre="como" data-desc="Como escrever e rodar o código.">Como jogar</button>
+      <button class="item" data-abre="opcoes" data-desc="Vídeo, áudio e acessibilidade.">Opções</button>
+      <a class="item" href="../../#python" data-desc="Volta para o Reino do Python.">Voltar ao mapa</a>
+    </nav></div>
+</main>
+<section id="aulas" class="tela camada longa" hidden role="dialog" aria-label="Aulas"><div class="guia"><h2>AULAS</h2><div id="lista"></div></div></section>
+<section id="como" class="tela camada longa" hidden role="dialog" aria-label="Como jogar"><div class="guia"><h2>COMO JOGAR</h2>
+  <p>Coma todas as frutas azuis e chegue à torre. Fuja das paredes, dos bugs vermelhos e do seu próprio corpo.</p>
+  <p>Cada aula tem três passos: ver funcionando, completar e escrever sozinho. O código é testado em mais de um mapa, porque um bom programa funciona em todos.</p>
+  <p>Errar faz parte. O Python diz a linha do erro, e o jogo explica em português.</p>
+  <ul class="teclas"><li><kbd>Ctrl</kbd><kbd>Enter</kbd><span>rodar</span></li><li><kbd>Tab</kbd><span>4 espaços</span></li><li><kbd>Esc</kbd><span>pausar</span></li></ul></div></section>
+<main id="fim" class="tela" hidden><div class="miolo"><p class="selo">PROCESS FINISHED WITH EXIT CODE 0</p><h1>PYTHON LIBERTADO</h1><p id="resultado" class="intro"></p><nav class="lista"><a class="item" href="../../#python" data-desc="Volta para o Reino do Python.">Voltar ao mapa</a><button class="item" data-abre="aulas" data-desc="Rever qualquer aula.">Aulas</button><button id="deNovo" class="item" data-desc="Volta ao seu programa.">Ver meu programa</button></nav></div></main>
+<noscript>Este jogo precisa de JavaScript.</noscript>
+<script type="module" src="main.js?v=102"></script>
+</body>
+</html>

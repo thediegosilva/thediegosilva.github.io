@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Batalha do Pato · Reino Game Dev · Commit Zero</title>
+<meta name="description" content="Pilote a nave e vença o Pato e o Doutor Insano.">
+<link rel="icon" href="assets/pato/boss1.png">
+<link rel="preload" as="image" href="assets/pato/cenario-1.webp">
+<link rel="stylesheet" href="estilo.css?v=102">
+</head>
+<body>
+<script src="../../girar.js?v=102"></script>
+<div id="root"></div>
+<noscript>Este jogo precisa de JavaScript.</noscript>
+<script type="module">
+// O jogo é a cópia exata do portfólio. Aqui só se abre, guarda a vitória e volta ao mapa.
+import { startDuckGame } from './duck-game.js?v=102';
+const capa = new Image(); capa.src = './assets/pato/cenario-1.webp';
+await Promise.allSettled([document.fonts.load("600 12px 'JetBrains Mono'"), capa.decode()]);
+await window.telaPronta;
+startDuckGame({ duckSpriteUrl: './assets/pato/pato-sprites.png', onExit: () => { location.href = '../../#gamedev'; } });
+const fim = document.querySelector('.duck-game__end');
+new MutationObserver(() => { if (!fim.hidden && fim.dataset.result === 'vitoria') try { localStorage.setItem('gdr.gamedev.livre', '1'); } catch { /* modo privado */ } }).observe(fim, { attributes: true });
+</script>
+</body>
+</html>

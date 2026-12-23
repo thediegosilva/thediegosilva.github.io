@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reino do Linux · Commit Zero</title>
+<meta name="description" content="Terror em primeira pessoa: fuja do Dog e abra portas com comandos de terminal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307040f'/%3E%3Cpath d='M7 9l8 7-8 7M17 24h9' fill='none' stroke='%23ff4a4a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css?v=102"><link rel="stylesheet" href="../menu/menu.css?v=102">
+</head>
+<body>
+<script src="../../girar.js?v=102"></script>
+<canvas id="jogo"></canvas>
+<div id="tunel"></div><div id="frestas"></div><div id="medo"></div><div id="filtro"></div>
+<div id="hud">
+  <div id="objetivo"></div><div id="frags"></div>
+  <div id="aviso" role="status"></div><div id="mira"></div><div id="dica"></div><div id="legenda"></div><div id="sala"></div><pre id="painel" hidden></pre><div id="grupo" hidden></div>
+  <div id="barras"><label>lanterna<i><b id="bateria"></b></i></label><label id="linhaCheiro" hidden><span id="nomeCheiro">medo</span><i><b id="cheiro"></b></i></label><label id="linhaMic" hidden>sua voz<i><b id="mic"></b></i></label></div>
+</div>
+<div id="botoes">
+  <button id="bPausa" aria-label="Pausar">II</button><button id="bTerm">TERMINAL</button><button id="bPorta">USAR</button>
+  <button id="bCorrer">CORRER</button><button id="bAgachar">AGACHAR</button><button id="bLuz">LUZ</button>
+</div>
+<section id="terminal" hidden>
+  <div id="saida"><div class="fraco">O tempo NÃO para enquanto você digita. "help" lista os comandos.</div></div>
+  <div id="sugestoes"></div>
+  <div id="editor" hidden><b id="nomeArq"></b><textarea id="texto" rows="7" aria-label="Texto do arquivo" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><div><button type="button" id="bSalvar">Salvar (Ctrl+S)</button><button type="button" id="bLargar">Sair sem salvar</button></div></div>
+  <form id="linha"><label id="prompt" for="cmd"></label><input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></form>
+  <small>Tab completa · Enter vazio fecha</small>
+</section>
+<main id="menu" class="tela longa">
+  <div class="miolo"><p class="selo">REINO DO LINUX</p><h1>PROCESSO ÓRFÃO</h1>
+    <p class="intro">Você acordou preso num complexo de 30 salas. O Dog patrulha todas elas, e as portas só obedecem ao terminal.</p>
+    <section id="elenco" aria-label="Escolha com quem jogar"><p class="fraco">Com quem você vai jogar?</p><div id="fotos"></div></section>
+    <section id="coop" hidden>
+      <div id="semSala"><button id="criarSala">Criar uma sala</button><form id="entrarSala"><label for="codigo">ou entre com um código</label><input id="codigo" maxlength="6" placeholder="ABCDEF" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Entrar</button></form></div>
+      <div id="comSala" hidden><p class="fraco">Código da sala</p><p id="codigoSala"></p><button id="copiar">Copiar convite</button> <button id="sairSala">Sair da sala</button><p id="jogadores"></p><p id="estadoSala" class="fraco" role="status"></p><p class="fraco">A conexão é direta entre vocês: quem está na sala pode ver o endereço IP dos outros. Jogue com quem você conhece.</p></div>
+      <p id="erroSala" class="erro" role="alert"></p>
+    </section><p id="semWebgl" class="erro" hidden>Este navegador não conseguiu iniciar o 3D (WebGL). Ative a aceleração de hardware ou tente outro navegador.</p>
+    <nav class="lista">
+      <button id="jogar" class="item" data-desc="A luz das salas queima o Dog, mas ele sabe apagá-la.">Entrar no escuro</button>
+      <button id="novo" class="item" data-desc="Apaga as portas abertas e os fragmentos desta partida." hidden>Começar do zero</button>
+      <button id="amigos" class="item" data-abre="telaCoop" data-desc="Até quatro pessoas no mesmo mapa, com um código." hidden>Jogar com amigos</button>
+      <button id="treinar" class="item" data-desc="Sete aulas e a prova da última porta, sem o Dog por perto.">Aprender o terminal</button>
+      <button class="item" data-abre="como" data-desc="Controles, terminal e como escapar do Dog.">Como jogar</button>
+      <button class="item" data-abre="opcoes" data-desc="Controles, vídeo, áudio e acessibilidade.">Opções</button>
+      <a class="item" href="../../#linux" data-desc="Volta para o Reino do Linux.">Voltar ao mapa</a>
+    </nav>
+    <p class="fraco">Contém sustos e luzes piscando. Melhor com fone.</p>
+    <p id="avisoIA" class="fraco" hidden>IA online: o Dog pede conselhos a uma IA (Google Gemini e reservas). Vão só dados da partida (salas e hábitos no jogo), nada pessoal.</p></div>
+</main>
+<section id="telaCoop" class="tela camada" hidden role="dialog" aria-label="Jogar com amigos"><div class="miolo"><h2>JOGAR COM AMIGOS</h2></div></section>
+<section id="como" class="tela camada longa" hidden role="dialog" aria-label="Como jogar"><div class="guia"><h2>COMO JOGAR</h2>
+  <p>Nunca usou um terminal? Comece por Aprender o terminal, no menu: são sete aulas, sem o Dog. No jogo, digite <b>aula</b>. A última porta só abre com um script escrito por você.</p>
+  <p>Ache os fragmentos da senha, destranque as portas pelo terminal e fuja. O tempo não para enquanto você digita.</p>
+  <ul class="teclas"><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>andar</span></li><li><kbd>Mouse</kbd><span>olhar</span></li><li><kbd>Shift</kbd><span>correr (faz barulho)</span></li><li><kbd>C</kbd><span>agachar (silencioso)</span></li><li><kbd>T</kbd><span>terminal</span></li><li><kbd>E</kbd><span>porta, armário, duto, luz, estante ou cilada</span></li><li><kbd>F</kbd><span>lanterna (ele vê a luz)</span></li><li><kbd>N</kbd><span>ver os cérebros</span></li><li><kbd>Esc</kbd><span>pausar</span></li></ul>
+  <p class="soToque">Lado esquerdo da tela anda, lado direito olha.</p>
+  <p>Correr não cansa, mas não deixe a perseguição durar: depois de 15 segundos atrás de você o Dog entra em fúria e fica cada vez mais rápido. Suma da vista dele ou derrube uma estante no vão (luzes laranja). Ele perde 3 segundos para passar, e cada estante só serve uma vez.</p>
+  <p>Ele pensa: guarda um mapa de onde você pode estar, planeja, finge que foi embora e estica cabos nas passagens (luz vermelha no chão). Passe agachado ou desarme. Se ele vier pelo teto, a lanterna na cara dele o derruba.</p>
+  <p>Quer mais medo? Em Opções, aba Áudio, deixe o Dog ouvir o seu microfone. Nada é gravado nem enviado. Use fone.</p>
+  <p>O Dog aprende o seu jeito de jogar e guarda isso só neste navegador. Para apagar, vá em Opções, aba Jogo.</p>
+  <p class="fraco">Sons do perseguidor, do armário e do corpo: gravações do BigSoundBank (CC0).</p></div></section>
+<main id="morte" class="tela" hidden><div class="miolo"><p class="selo">SIGKILL</p><h1>GAME OVER</h1><p id="causa" class="intro">Segmentation fault (core dumped)</p><nav class="lista"><button id="renascer" class="item" data-desc="Portas destrancadas e fragmentos são mantidos.">Reiniciar processo</button><button class="item" data-abre="opcoes" data-desc="Controles, vídeo, áudio e acessibilidade.">Opções</button><a class="item" href="../../#linux" data-desc="A partida fica salva.">Sair para o mapa</a></nav></div></main>
+<main id="fim" class="tela" hidden><div class="miolo"><p class="selo">EXIT 0</p><h1>LINUX LIBERTADO</h1><p id="resultado" class="intro"></p><p class="intro">A luz lá fora é real. O primeiro reino caiu, e a Resistência agora existe.</p><nav class="lista"><a class="item" href="../../#linux" data-desc="Volta para o Reino do Linux.">Voltar ao mapa</a><button id="denovo" class="item" data-desc="Começa outra partida.">Jogar de novo</button></nav></div></main>
+<noscript>Este jogo precisa de JavaScript.</noscript>
+<script type="module" src="main.js?v=102"></script>
+</body>
+</html>

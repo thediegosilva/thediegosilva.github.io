@@ -1,0 +1,4 @@
+Pyodide 314.0.8 (pacote npm "pyodide"), sem alterações, a não ser a retirada da linha sourceMappingURL de pyodide.mjs.
+Licença: Mozilla Public License 2.0, https://www.mozilla.org/MPL/2.0/
+Código-fonte: https://github.com/pyodide/pyodide
+Inclui o CPython, sob a licença PSF: https://docs.python.org/3/license.html

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Commit Zero: Batalha dos Mundos</title>
+<meta name="description" content="Os Sentinelas dominaram os mundos do código. Liberte um de cada vez, cada um com um jogo diferente.">
+<meta property="og:title" content="Commit Zero: Batalha dos Mundos"><meta property="og:image" content="img/abertura.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307040f'/%3E%3Cpath d='M7 9l8 7-8 7M17 24h9' fill='none' stroke='%23ff4a4a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/noto-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="mapa.css?v=102">
+<script>
+// Quem volta de uma fase (link com #mapa, #linux... ou botão Voltar) pula a abertura.
+if (location.hash.length > 1 || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') document.documentElement.classList.add('sem-abertura');
+</script>
+</head>
+<body>
+<script src="girar.js?v=102"></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gOuro" x2="0" y2="1"><stop stop-color="#ffd23a"/><stop offset=".49" stop-color="#ffb20e"/><stop offset=".51" stop-color="#f39200"/><stop offset="1" stop-color="#ffae12"/></linearGradient><linearGradient id="gAco" x2="0" y2="1"><stop stop-color="#5a74ad"/><stop offset=".49" stop-color="#3d5488"/><stop offset=".51" stop-color="#2d4070"/><stop offset="1" stop-color="#3a5189"/></linearGradient>
+  <linearGradient id="gMetal" x2="0" y2="1"><stop stop-color="#7e8aa8"/><stop offset=".25" stop-color="#2b3350"/><stop offset=".7" stop-color="#12172c"/><stop offset="1" stop-color="#56617f"/></linearGradient><linearGradient id="gPainel" x2="0" y2="1"><stop stop-color="#14265c"/><stop offset="1" stop-color="#060d29"/></linearGradient><linearGradient id="gEscudo" x2="0" y2="1"><stop stop-color="#3f9dff"/><stop offset="1" stop-color="#0c45c4"/></linearGradient>
+  <radialGradient id="gFaisca"><stop stop-color="#fff"/><stop offset=".25" stop-color="#ffd05a"/><stop offset="1" stop-color="#ff9500" stop-opacity="0"/></radialGradient></defs>
+  <symbol id="patinho" viewBox="105 90 425 480"><g fill="currentColor"><path d="M135 360C150 385 200 392 235 372C190 330 180 250 200 200C225 145 285 119 320 122L294 102L322 114L316 98L338 122C400 125 445 170 448 235C455 250 495 255 522 245C528 262 515 280 500 285C480 305 430 305 410 315C390 335 400 355 425 372C475 395 500 440 490 490C470 545 380 565 310 562C200 560 110 480 122 400Z"/></g></symbol><symbol id="iPlay" viewBox="0 0 80 90"><path d="M10 7c0-5 4-6 8-4l55 37c4 3 4 7 0 10L18 87c-4 2-8 1-8-4z" fill="currentColor"/></symbol><symbol id="iCadeado" viewBox="0 0 80 90"><path d="M22 42V28a18 18 0 0 1 36 0v14" fill="none" stroke="currentColor" stroke-width="10"/><rect x="9" y="40" width="62" height="46" rx="9" fill="currentColor"/></symbol>
+  <symbol id="pato" viewBox="0 -28 652 652"><path fill="none" stroke="currentColor" stroke-width="24" d="M530 515A305 305 0 1 0 105 510"/><g fill="currentColor"><path d="M135 360C150 385 200 392 235 372C190 330 180 250 200 200C225 145 285 119 320 122L294 102L322 114L316 98L338 122C400 125 445 170 448 235C455 250 495 255 522 245C528 262 515 280 500 285C480 305 430 305 410 315C390 335 400 355 425 372C475 395 500 440 490 490C470 545 380 565 310 562C200 560 110 480 122 400Z"/></g><circle cx="406" cy="232" r="11" fill="#07060e"/></symbol>
+<symbol id="disco" viewBox="0 0 652 652"><circle cx="326" cy="326" r="318" fill="currentColor"/><g fill="#0a0810"><path d="M135 360C150 385 200 392 235 372C190 330 180 250 200 200C225 145 285 119 320 122L294 102L322 114L316 98L338 122C400 125 445 170 448 235C455 250 495 255 522 245C528 262 515 280 500 285C480 305 430 305 410 315C390 335 400 355 425 372C475 395 500 440 490 490C470 545 380 565 310 562C200 560 110 480 122 400Z"/></g><circle cx="406" cy="232" r="12" fill="currentColor"/></symbol></svg>
+<button id="abertura" autofocus aria-label="Commit Zero: Batalha dos Mundos. Aperte qualquer tecla para começar">
+  <img class="fundo" src="img/abertura.webp?v=102" alt="">
+  <span class="arte"><img src="img/abertura.webp?v=102" width="1672" height="941" alt=""></span>
+  <small class="credito">Projeto independente. Marcas e logos pertencem aos seus donos.</small>
+  <span class="tecla"><b class="pc">Press any key</b><b class="tq">Toque para começar</b></span>
+</button>
+<main id="jogo">
+  <h1 class="oculto">Commit Zero: Batalha dos Mundos</h1>
+  <h1 class="oculto">Commit Zero: Batalha dos Mundos</h1>
+  <div id="palco"><img id="ceu" src="img/ceu.webp?v=102" alt="" draggable="false"><nav id="mundos" aria-label="Mundos"></nav></div>
+  <div id="horizonte" aria-hidden="true"></div>
+  <div id="veu" aria-hidden="true"></div>
+  <button id="perfil" type="button" data-painel="perfil"><svg class="moldura" viewBox="0 0 440 180" aria-hidden="true"><path d="M150 14H372Q396 14 398 40L402 76H150z" fill="#0a1436cc" stroke="#2c3f73" stroke-width="2"/><path d="M160 130 300 128 330 122H410" fill="none" stroke="#2f62b8" stroke-width="3"/><path d="M190 75H408Q430 77 430 98 429 121 408 124H190z" fill="#081233" stroke="#4d8de8" stroke-width="3.500"/></svg>
+    <span class="foto"><img src="img/avatar.webp?v=102" alt="" draggable="false"></span><img class="coroa" src="img/hud/coroa.webp?v=102" alt="" draggable="false">
+    <span class="nome"><b></b><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="#0b3b78" stroke="#1d9bf0" stroke-width="2.500"/><path d="M8 22l2-6L20 6l4 4L14 20z" fill="#4fd0ff"/></svg></span>
+    <span class="xp"><i></i><em></em></span><span class="escudo"><svg viewBox="0 0 52 60" aria-hidden="true"><path d="M26 2l8 5 15 1v26q-2 16-23 24Q5 50 3 34V8l15-1z" fill="url(#gEscudo)" stroke="#aebfe0" stroke-width="4"/></svg><b></b></span></button>
+  <button id="placa" type="button" data-painel="mundos" aria-label="Escolher mundo"><svg class="moldura" viewBox="0 0 330 92" aria-hidden="true"><path d="M20 26 2 40 34 86H92L82 76H42z" fill="#ffb21e" stroke="#6b3d00" stroke-width="2"/><path d="M310 26 328 40 296 86H238L248 76H288z" fill="#ffb21e" stroke="#6b3d00" stroke-width="2"/><path d="M42 3H288L317 38 288 77H42L13 38z" fill="url(#gMetal)"/><path d="M46 7H284L310 38 284 72H46L20 38z" fill="url(#gPainel)" stroke="#3f6fc4" stroke-width="2"/><path d="M128 84H202" stroke="#35b6ff" stroke-width="6" stroke-linecap="round"/></svg>
+    <svg class="pato" aria-hidden="true"><use href="#patinho"/></svg><span><b>Mundos</b><small></small></span><svg class="abre" viewBox="0 0 28 20" aria-hidden="true"><path d="M3 3H25L14 17z" fill="#cfe4ff" stroke="#cfe4ff" stroke-width="3" stroke-linejoin="round"/></svg></button>
+  <div id="bolsa"><button type="button" id="moedas" data-painel="recompensas"><img src="img/hud/moeda.webp?v=102" alt="" draggable="false"><b></b><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0c7a1c"/><circle cx="20" cy="19" r="17" fill="#2fc23a"/><path d="M6 15a15 13 0 0 1 28 0" fill="none" stroke="#a6f59b" stroke-width="2"/><path d="M20 11v17M11.500 19.500h17" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></button><button type="button" id="cristais" data-painel="conquistas"><img src="img/hud/cristal.webp?v=102" alt="" draggable="false"><b></b><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0c7a1c"/><circle cx="20" cy="19" r="17" fill="#2fc23a"/><path d="M6 15a15 13 0 0 1 28 0" fill="none" stroke="#a6f59b" stroke-width="2"/><path d="M20 11v17M11.500 19.500h17" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></button><button type="button" id="raios" data-painel="mundos"><img src="img/hud/raio.webp?v=102" alt="" draggable="false"><b></b><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0c7a1c"/><circle cx="20" cy="19" r="17" fill="#2fc23a"/><path d="M6 15a15 13 0 0 1 28 0" fill="none" stroke="#a6f59b" stroke-width="2"/><path d="M20 11v17M11.500 19.500h17" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></button></div>
+  <div id="menu"><button type="button" class="ficha" data-painel="eventos" aria-label="Eventos"><img src="img/hud/eventos.webp?v=102" alt="" draggable="false"><span>Eventos</span><i class="aviso" hidden>!</i></button><button type="button" class="ficha" data-painel="recompensas" aria-label="Recompensas"><img src="img/hud/recompensas.webp?v=102" alt="" draggable="false"><span>Recompensas</span></button><button type="button" class="ficha" data-painel="conquistas" aria-label="Conquistas"><img src="img/hud/conquistas.webp?v=102" alt="" draggable="false"><span>Conquistas</span></button><button type="button" class="ficha" data-painel="config" aria-label="Configurações"><img src="img/hud/config.webp?v=102" alt="" draggable="false"><span>Config.</span></button></div>
+  <button class="seta" id="ant" type="button" aria-label="Mundo anterior"><svg viewBox="0 0 76 90" aria-hidden="true"><path d="M24 3H52L73 26V64L52 87H24L3 64V26z" fill="#081238d9" stroke="#2a7fe6" stroke-width="4"/><path d="M46 27 28 45l18 18" fill="none" stroke="#fff" stroke-width="10"/></svg></button>
+  <button class="seta" id="prox" type="button" aria-label="Próximo mundo"><svg viewBox="0 0 76 90" aria-hidden="true"><path d="M24 3H52L73 26V64L52 87H24L3 64V26z" fill="#081238d9" stroke="#2a7fe6" stroke-width="4"/><path d="M30 27 48 45 30 63" fill="none" stroke="#fff" stroke-width="10"/></svg></button>
+  <a id="jogar"><svg class="moldura" viewBox="0 0 740 190" aria-hidden="true">
+    <g fill="none"><ellipse cx="96" cy="124" rx="82" ry="23" stroke="#0a0f22" stroke-width="16"/><ellipse cx="96" cy="121" rx="82" ry="23" stroke="#46557f" stroke-width="3"/><ellipse cx="644" cy="124" rx="82" ry="23" stroke="#0a0f22" stroke-width="16"/><ellipse cx="644" cy="121" rx="82" ry="23" stroke="#46557f" stroke-width="3"/></g>
+    <ellipse cx="370" cy="136" rx="292" ry="42" fill="#0b1022" stroke="#3d4a70" stroke-width="3"/><path class="luz" d="M92 148Q370 208 648 148" fill="none" stroke-width="4"/><path d="M130 164Q370 206 610 164" fill="none" stroke="#28324f" stroke-width="7"/>
+    <g class="ponta"><path d="M124 42 98 78 124 114H150L124 78 150 42z"/><path d="M616 42 642 78 616 114H590L616 78 590 42z"/></g>
+    <path d="M176 6H564L628 78 564 146H176L112 78z" fill="url(#gMetal)" stroke="#0a0e1f" stroke-width="3"/><path class="luz" d="M190 6H330M420 6H550M250 146H490" fill="none" stroke-width="4"/>
+    <path class="corpo" d="M192 16H548L592 76 548 136H192L148 76z"/><path class="brilho" d="M197 22H543L582 76 543 130H197L158 76z" fill="none" stroke-width="3"/>
+    <g class="faiscas"><ellipse cx="234" cy="164" rx="46" ry="5"/><circle cx="234" cy="164" r="13"/><ellipse cx="370" cy="178" rx="70" ry="5"/><circle cx="370" cy="178" r="16"/><ellipse cx="506" cy="164" rx="46" ry="5"/><circle cx="506" cy="164" r="13"/></g></svg>
+    <span><svg aria-hidden="true"><use href="#iPlay"/></svg><b></b></span></a>
+  <button id="aprender" type="button" data-painel="aprender"><svg class="moldura" viewBox="0 0 390 170" aria-hidden="true"><path d="M60 22H356L386 50V96L358 120H60z" fill="#0a0f30e6" stroke="#7a3cf0" stroke-width="3"/></svg><img src="img/hud/terminal.webp?v=102" alt="" draggable="false"><span><b>Aprenda<br>Programação</b><small>Evolua seu conhecimento!</small></span><svg class="vai" viewBox="0 0 20 30" aria-hidden="true"><path d="M4 4l11 11L4 26" fill="none" stroke="#ffb81e" stroke-width="7"/></svg></button>
+  <div id="canto"><button type="button" class="ficha" data-painel="loja" aria-label="Loja"><img src="img/hud/loja.webp?v=102" alt="" draggable="false"><span>Loja</span></button><button type="button" class="ficha" data-painel="inventario" aria-label="Inventário"><img src="img/hud/inventario.webp?v=102" alt="" draggable="false"><span>Inventário</span></button></div>
+  <dialog id="painel" aria-labelledby="pTitulo"><h2 id="pTitulo"></h2><div id="pCorpo"></div><button type="button" id="pFechar">Fechar</button></dialog>
+</main>
+<div id="brasas" aria-hidden="true"></div>
+<noscript>Este jogo precisa de JavaScript.</noscript>
+<script type="module" src="mapa.js?v=102"></script>
+</body>
+</html>

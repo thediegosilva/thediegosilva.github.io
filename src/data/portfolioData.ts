@@ -117,7 +117,7 @@ export const projects: Project[] = [
     title: 'PDFPAINEL',
     description: 'Ferramentas de PDF rápidas e privadas: juntar, dividir, assinar, proteger e converter, além de leitor de QR Code, sem enviar nada para a nuvem.',
     longDescription: 'Plataforma de PDF com 19 ferramentas, 17 delas rodando direto no aparelho, então o arquivo do usuário não sai do celular ou do computador. O site em Next.js está no ar, e o app Flutter usa um único código para Android, iOS, Windows, macOS, Linux e web, com PDFium (pdfrx) e Syncfusion para gerar miniaturas, editar, proteger e converter PDFs. Tem leitor de PDF, leitor de QR Code pela câmera ou por foto (abre link, copia Pix e senha de Wi-Fi) e limpeza de metadados de fotos: remove GPS, aparelho, autor e certificados de origem de JPG, PNG, WebP e GIF direto nos bytes, sem perder qualidade. Comprimir e Office para PDF usam uma API própria com Ghostscript e LibreOffice em Docker. O app segue a mesma identidade visual do site, com temas claro e escuro e layout próprio para celular e computador.',
-    image: './assets/projects/pdfpainel-capa.webp',
+    image: './assets/projects/pdfpainel-capa-2.webp',
     tags: ['Flutter', 'Dart', 'Next.js', 'TypeScript', 'PDFium', 'Syncfusion', 'Docker'],
     liveUrl: 'https://pdfparajpg.netlify.app',
     githubUrl: 'https://github.com/thediegosilva/PDFPAINEL',

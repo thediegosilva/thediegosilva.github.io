@@ -1,0 +1,19 @@
+// O CURSO: o que cada mundo ensina de programação real, na ordem da trilha.
+// aulas: o conteúdo, do primeiro ao último. prova: o que a pessoa escreve SOZINHA para libertar o mundo.
+// ja: o que o jogo pronto já ensina hoje. Sem `ja`, a parte de ensino ainda não foi construída: a tela não pode prometer o que não existe.
+export const TRILHA = ['linux', 'python', 'javascript', 'typescript', 'frontend', 'java', 'cpp', 'engenharia', 'devops', 'hacker', 'ias', 'gamedev', 'citadel'];
+export const ENSINO = {
+  linux: { tema: 'Terminal e sistema', aulas: ['Pastas e arquivos: ls, cd, cat', 'Permissões: chmod', 'Processos: ps, kill', 'Administrador: sudo', 'Busca: grep, find', 'Juntar comandos: | e >', 'Primeiro script em Bash'], prova: 'Um script que abre a última porta', ja: ['as 7 aulas, com treino sem o Dog, e a prova'] },
+  python: { tema: 'Lógica com Python', aulas: ['Variáveis, texto e números', 'Entrada e saída', 'Decisões: if, elif, else', 'Repetição: for, while', 'Listas e dicionários', 'Funções', 'Erros e arquivos'], prova: 'Um programa que guia a cobra sozinha', ja: ['as 7 aulas e a prova, com Python de verdade'] },
+  javascript: { tema: 'Programas que reagem', aulas: ['let e const', 'Funções e setas', 'Arrays: map, filter', 'Objetos', 'Eventos', 'Esperar: async, await', 'Buscar dados: fetch e JSON'], prova: 'Reescrever a regra que prende a saída', ja: ['as 7 aulas e a prova, com JavaScript de verdade'] },
+  typescript: { tema: 'Tipos e código seguro', aulas: ['Tipos básicos', 'Tipos em funções', 'Interfaces', 'Uniões', 'Conferir o tipo antes de usar', 'Genéricos', 'Ler erros do compilador'], prova: 'Tipos que barram todos os robôs disfarçados' },
+  frontend: { tema: 'HTML, CSS e telas', aulas: ['Estrutura com HTML', 'Seletores e cores', 'Espaços e tamanhos', 'Flexbox', 'Grid', 'Celular e computador', 'Animação', 'Acessibilidade'], prova: 'Uma página completa que funciona no celular' },
+  java: { tema: 'Orientação a objetos', aulas: ['Classes e objetos', 'Construtores', 'Encapsulamento', 'Herança', 'Interfaces', 'Listas e mapas', 'Exceções'], prova: 'As classes que fazem a fábrica funcionar' },
+  cpp: { tema: 'Memória e velocidade', aulas: ['Tipos e compilação', 'Vetores', 'Referências', 'Ponteiros', 'Pilha e heap', 'Liberar memória', 'Medir velocidade'], prova: 'O programa do carro, sem vazar memória' },
+  engenharia: { tema: 'Trabalhar como profissional', aulas: ['Git: commit, branch, merge', 'Código limpo', 'Testes automáticos', 'Depurar', 'Dividir o sistema em partes', 'Banco de dados e SQL', 'Revisão de código'], prova: 'Consertar um projeto quebrado com testes passando' },
+  devops: { tema: 'Colocar no ar e manter', aulas: ['Serviços e portas', 'Ler logs', 'Contêineres com Docker', 'Variáveis e segredos', 'Testar e publicar sozinho: CI/CD', 'Alertas', 'Voltar uma versão'], prova: 'Uma receita que publica e recupera o servidor' },
+  hacker: { tema: 'Segurança e defesa', aulas: ['Como a web conversa: HTTP', 'Senhas e hash', 'Criptografia', 'Injeção de SQL e como evitar', 'XSS e como evitar', 'Quem pode acessar o quê', 'Ética e lei'], prova: 'Achar e corrigir as falhas de um site fictício' },
+  ias: { tema: 'Como as IAs funcionam', aulas: ['Dados e exemplos', 'Treino e teste', 'Classificar', 'Redes neurais', 'Modelos de linguagem e tokens', 'Pedir bem e conferir a resposta', 'Usar uma IA por API'], prova: 'Treinar um classificador que reconhece os robôs' },
+  gamedev: { tema: 'Programar jogos', aulas: ['O laço do jogo', 'Posição e velocidade', 'Colisão', 'Entrada do jogador', 'Estados', 'Inimigo que pensa', 'Desempenho'], prova: 'Um jogo pequeno, seu, que outros podem jogar' },
+  citadel: { tema: 'Projeto final', aulas: ['Planejar o projeto', 'Programar', 'Testar', 'Proteger', 'Publicar na internet'], prova: 'Um projeto próprio no ar, feito com o que os 12 mundos ensinaram' },
+};
