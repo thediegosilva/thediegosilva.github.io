@@ -125,6 +125,16 @@ const SiteCard: React.FC<{ site: Site; accent: string }> = ({ site, accent }) =>
         <h3 className="mt-4 text-2xl font-semibold tracking-tight">{site.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">{site.description}</p>
 
+        {site.tags && (
+          <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Tecnologias">
+            {site.tags.map((tag) => (
+              <li key={tag} className="tag border-[rgb(var(--spot)/0.28)] text-ink/90 [background:rgb(var(--spot)/0.08)] group-hover:border-[rgb(var(--spot)/0.55)]">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+
         <div className="mt-auto pt-7">
           {live ? (
             <a href={site.url} target="_blank" rel="noopener noreferrer" className="btn-primary btn-sm group w-full" data-magnetic="0.15">

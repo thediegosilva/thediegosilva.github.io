@@ -36,6 +36,8 @@ export interface Site {
   /** Segmento do site (ex.: Pizzaria) — aparece como etiqueta no card. */
   segment: string;
   description: string;
+  /** Tecnologias usadas, como nos projetos. */
+  tags?: string[];
   /** Ícone do card: 'ice-cream' | 'pizza' | 'dumbbell' | 'shopping-bag' */
   icon: string;
   /** Link do site publicado. Enquanto vazio, o card mostra "Em breve". */
