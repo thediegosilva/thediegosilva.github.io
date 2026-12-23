@@ -2,13 +2,13 @@
 import * as THREE from '../../vendor/three/three.module.js';
 import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../../vendor/three/libs/meshopt_decoder.module.js';
-import { T, centro } from './logica.js?v=104';
-import { SALAS, MOVEIS, PONTOS } from './salas.js?v=104';
-import { Efeitos, furar, sombraFurada } from './efeitos.js?v=104';
+import { T, centro } from './logica.js?v=105';
+import { SALAS, MOVEIS, PONTOS } from './salas.js?v=105';
+import { Efeitos, furar, sombraFurada } from './efeitos.js?v=105';
 
-import { AJUSTES } from './ajustes.js?v=104';
-import { Amigos } from './amigos.js?v=104';
-import { Tunel } from './duto.js?v=104';
+import { AJUSTES } from './ajustes.js?v=105';
+import { Amigos } from './amigos.js?v=105';
+import { Tunel } from './duto.js?v=105';
 const ALTURA = 2.9, TAM_SALAS = 5527652;
 
 function tela(w, h, pintar) {
@@ -38,7 +38,7 @@ const VEL_ANDAR = 0.467 * ESCALA, VEL_CORRER = 1.049 * ESCALA; // velocidade em 
 const QUAT = new THREE.Quaternion(), EIXO = new THREE.Euler();
 const UMA_VEZ = new Set(['grito', 'soco', 'cair', 'levantar']);
 async function criarDog(aoCarregar) {
-  const { scene: modelo, animations } = await new GLTFLoader().loadAsync('dog.glb?v=104', aoCarregar);
+  const { scene: modelo, animations } = await new GLTFLoader().loadAsync('dog.glb?v=105', aoCarregar);
   const g = new THREE.Group(); g.add(modelo); modelo.scale.multiplyScalar(ESCALA);
   modelo.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.frustumCulled = false; o.material.envMapIntensity = 0; o.material.metalness = 0; o.material.color.setScalar(0.6); } });
   g.updateMatrixWorld(true);
@@ -90,7 +90,7 @@ export class Cena {
   }
   // Junta a casca e os móveis de cada sala por material: poucas chamadas de desenho, e só as salas perto aparecem.
   async carregarSalas(aoCarregar) {
-    const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('salas.glb?v=104', aoCarregar);
+    const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('salas.glb?v=105', aoCarregar);
     scene.updateMatrixWorld(true);
     const pecas = {}, mats = {}, aceso = new Set(['luz', 'tela']);
     scene.traverse(o => {

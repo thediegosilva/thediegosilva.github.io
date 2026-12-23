@@ -1,6 +1,6 @@
 // O MICROFONE do jogador vira barulho dentro do jogo. É opcional e nasce desligado.
 // Privacidade: o som é medido aqui, no aparelho, e esquecido na hora. Nada é gravado nem enviado: para o jogo só sai um número, o alcance em metros.
-import { AJUSTES } from './ajustes.js?v=104';
+import { AJUSTES } from './ajustes.js?v=105';
 const lim = v => Math.max(0, Math.min(1, v));
 
 // Transforma volume em alcance. Aprende o som ambiente (ventilador, rua) e só conta o que passa dele. Não depende de navegador: roda nos testes.

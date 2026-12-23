@@ -1,9 +1,9 @@
 // O que o Arquiteto faz com o cenário, visto na tela: zonas de luz, interruptores, caixas, buracos, destroços, poeira e fumaça.
 import * as THREE from '../../vendor/three/three.module.js';
 import { mergeGeometries } from '../../vendor/three/utils/BufferGeometryUtils.js';
-import { T, centro } from './logica.js?v=104';
-import { ESTANTE } from './mundo.js?v=104';
-import { AJUSTES as K } from './ajustes.js?v=104';
+import { T, centro } from './logica.js?v=105';
+import { ESTANTE } from './mundo.js?v=105';
+import { AJUSTES as K } from './ajustes.js?v=105';
 const r = (a, b) => a + Math.random() * (b - a), MAXB = 5, MAXP = 260, MAXD = 170;
 const M4 = new THREE.Matrix4(), E4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), EU = new THREE.Euler(), V = new THREE.Vector3(), W = new THREE.Vector3(), COR = new THREE.Color();
 

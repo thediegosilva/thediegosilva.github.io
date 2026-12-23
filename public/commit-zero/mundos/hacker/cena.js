@@ -4,8 +4,8 @@ import { GLTFLoader } from '../../vendor/three/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../../vendor/three/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from '../../vendor/three/utils/BufferGeometryUtils.js';
 import { clone } from '../../vendor/three/utils/SkeletonUtils.js';
-import { T, LARG, ALT, celula, alturaEm, TERMINAIS, SAIDA, PILHAS, POSTES, CAIXAS_SOM, CAMERAS } from './planta.js?v=104';
-import { K } from './logica.js?v=104';
+import { T, LARG, ALT, celula, alturaEm, TERMINAIS, SAIDA, PILHAS, POSTES, CAIXAS_SOM, CAMERAS } from './planta.js?v=105';
+import { K } from './logica.js?v=105';
 
 const TAM_ROBO = 1178148, ESCALA = 3 / 0.931, ANDA = 0.636 * ESCALA, CORRE = 1.466 * ESCALA; // velocidade em que o pé não escorrega
 const VERMELHO = 0xff2a22, lim = (v, a, b) => Math.max(a, Math.min(b, v)), mist = (a, b, k) => a + (b - a) * k;
@@ -39,7 +39,7 @@ export class CenaHacker {
 
   async carregar(aviso) {
     this.ambiente(); this.bairro(); this.aparelhos(); this.horizonte(); this.chuva();
-    const { scene, animations } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('robo.glb?v=104', e => aviso(Math.min(1, e.loaded / TAM_ROBO))); this.montarRobos(scene, animations, 5);
+    const { scene, animations } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('robo.glb?v=105', e => aviso(Math.min(1, e.loaded / TAM_ROBO))); this.montarRobos(scene, animations, 5);
     this.render.compile(this.cena, this.olho);
   }
   // Reflexo da rua molhada e do metal: um céu falso com néon.

@@ -1,6 +1,6 @@
 // O mundo e o código do jogador rodam aqui, fora da tela. Se o código travar, a tela troca este operário por outro.
-import { Mundo } from './logica.js?v=104';
-import { AULAS, PROVA } from './niveis.js?v=104';
+import { Mundo } from './logica.js?v=105';
+import { AULAS, PROVA } from './niveis.js?v=105';
 let M = null;
 onmessage = ({ data: d }) => {
   if (d.t === 'abrir') { M = new Mundo(d.a === AULAS.length ? PROVA : AULAS[d.a].passos[d.p]); if (d.codigo !== undefined) M.rodar(d.codigo); }

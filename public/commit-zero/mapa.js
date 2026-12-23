@@ -1,6 +1,7 @@
-import { MUNDOS, ORDEM } from './mundos.js?v=104';
-import { DESAFIOS } from './desafios.js?v=104';
-import { ENSINO, TRILHA } from './ensino.js?v=104';
+import { MUNDOS, ORDEM } from './mundos.js?v=105';
+import { DESAFIOS } from './desafios.js?v=105';
+import { ENSINO, TRILHA } from './ensino.js?v=105';
+import * as musica from './musica.js?v=105';
 
 const $ = s => document.querySelector(s), raiz = document.documentElement, N = ORDEM.length;
 const ler = k => { try { return localStorage.getItem(k); } catch { return null; } }, guardar = (k, v) => { try { localStorage.setItem(k, v); } catch { /* modo privado */ } }, guardado = k => ler(k) === '1';
@@ -23,19 +24,19 @@ function atualizar() {
 for (const [id, n, t] of [['#moedas', vencidas, 'Desafios vencidos'], ['#cristais', libertos, 'Mundos libertados'], ['#raios', prontas.length - vencidas, 'Desafios para jogar']]) { $(`${id} b`).textContent = num(n); $(id).ariaLabel = `${t}: ${n}`; $(id).title = t; }
 
 // ---- Painéis: cada botão do HUD abre o seu
-const linha = (icone, a, b, fim, feita) => `<li class="${feita ? 'feita' : ''}"><img src="img/hud/${icone}.webp?v=104" alt=""><span><b>${a}</b><small>${b}</small></span><em>${fim}</em></li>`;
+const linha = (icone, a, b, fim, feita) => `<li class="${feita ? 'feita' : ''}"><img src="img/hud/${icone}.webp?v=105" alt=""><span><b>${a}</b><small>${b}</small></span><em>${fim}</em></li>`;
 const COMANDOS = [['ls', 'Lista o que existe na pasta. Na fase, mostra as portas e os arquivos por perto.'], ['cat nota.txt', 'Mostra o texto de um arquivo. É assim que você lê as notas.'], ['chmod +x porta-01', 'Dá permissão para executar (o "x" vem de execute). Na fase, libera a porta.'], ['ps', 'Lista os programas em execução, cada um com seu número: o PID.'], ['kill 1234', 'Encerra o programa que tem aquele PID. Até o Dog cai, por uns segundos.'], ['sudo comando', 'Executa como administrador (root) e pede a senha.']];
 const PAINEIS = {
   perfil: ['Seu perfil', () => `<form id="fNome"><label for="iNome">Nome do jogador</label><input id="iNome" maxlength="14" autocomplete="off" spellcheck="false" value="${esc(apelido())}"><button>Salvar</button></form><p>Fica guardado só neste aparelho. Cada nível pede ${num(XP_NIVEL)} XP.</p>`],
-  mundos: ['Mundos', () => `<div class="grade">${LISTA.map((m, i) => `<button type="button" data-ir="${i}" class="${i === sel ? 'atual' : ''}"><img src="img/ilhas/${m.id}.webp?v=104" alt="" loading="lazy"><b>${curto(m.nome)}</b><small class="${DESAFIOS[m.id].url ? 'ja' : ''}">${livres[i] ? 'Libertado' : DESAFIOS[m.id].url ? 'Jogar' : 'Em breve'}</small></button>`).join('')}</div>`],
+  mundos: ['Mundos', () => `<div class="grade">${LISTA.map((m, i) => `<button type="button" data-ir="${i}" class="${i === sel ? 'atual' : ''}"><img src="img/ilhas/${m.id}.webp?v=105" alt="" loading="lazy"><b>${curto(m.nome)}</b><small class="${DESAFIOS[m.id].url ? 'ja' : ''}">${livres[i] ? 'Libertado' : DESAFIOS[m.id].url ? 'Jogar' : 'Em breve'}</small></button>`).join('')}</div>`],
   eventos: ['Eventos', () => { guardar('gdr.eventos.1', '1'); return `<ul>${linha('eventos', 'Temporada 1', 'Acontecendo agora: liberte o Linux, o Python, o JavaScript, o DevOps, o Hacker e o Game Dev', 'Ativa', true)}</ul><button type="button" id="verHistoria">Ver a história</button>`; }],
   recompensas: ['Recompensas', () => `<ul>${premios().map(p => linha('recompensas', p.nome, p.sub, p.feito ? `+${p.xp} XP ✓` : `${p.xp} XP`, p.feito)).join('')}</ul>`],
-  conquistas: ['Conquistas', () => `<ul>${prontas.map(f => linha('conquistas', f.nome, f.mundo, venceu(f) ? 'Vencida' : 'Falta vencer', venceu(f))).join('')}</ul><div class="soma">${[['moeda', vencidas, 'Desafios vencidos'], ['cristal', libertos, 'Mundos libertados'], ['raio', prontas.length - vencidas, 'Desafios para jogar']].map(([i, n, t]) => `<span><img src="img/hud/${i}.webp?v=104" alt=""><b>${n}</b>${t}</span>`).join('')}</div>`],
+  conquistas: ['Conquistas', () => `<ul>${prontas.map(f => linha('conquistas', f.nome, f.mundo, venceu(f) ? 'Vencida' : 'Falta vencer', venceu(f))).join('')}</ul><div class="soma">${[['moeda', vencidas, 'Desafios vencidos'], ['cristal', libertos, 'Mundos libertados'], ['raio', prontas.length - vencidas, 'Desafios para jogar']].map(([i, n, t]) => `<span><img src="img/hud/${i}.webp?v=105" alt=""><b>${n}</b>${t}</span>`).join('')}</div>`],
   config: ['Configurações', () => { const v = parseFloat(ler('gdr.volume')); return `<label class="opcao">Volume <input type="range" id="cVolume" min="0" max="1" step="0.05" value="${Number.isFinite(v) ? v : 0.8}"></label><label class="opcao">Reduzir flashes e sustos <input type="checkbox" id="cCalmo" ${calmo.matches ? 'checked' : ''}></label><label class="opcao">Tela cheia <input type="checkbox" id="cTela" ${document.fullscreenElement ? 'checked' : ''} ${document.fullscreenEnabled ? '' : 'disabled'}></label><button type="button" id="cAbertura">Voltar à abertura</button>`; }],
-  aprender: ['Aprenda Programação', () => `<p>Cada mundo é uma matéria. Esta é a ordem para quem está começando do zero.</p><ol class="trilha">${TRILHA.map(id => { const m = MUNDOS.find(q => q.id === id), e = ENSINO[id], f = DESAFIOS[id]; return `<li><details ${id === LISTA[sel].id ? 'open' : ''}><summary><img src="img/ilhas/${id}.webp?v=104" alt="" loading="lazy"><span><b>${curto(m.nome)}</b><small>${e.tema}</small></span><em>${venceu(f) ? 'Libertado' : e.ja ? 'Já ensina' : f.url ? 'Jogável, aulas em breve' : 'Em breve'}</em></summary>${e.ja ? `<p><strong>Já dá para aprender:</strong> ${e.ja.join(', ')}.</p>` : ''}<ul>${e.aulas.map(a => `<li>${a}</li>`).join('')}</ul><p><strong>Prova final:</strong> ${e.prova}.</p></details></li>`; }).join('')}</ol><h3>Comandos do Linux</h3><p>São de verdade: funcionam em qualquer Linux e são a sua arma no Processo Órfão.</p><dl>${COMANDOS.map(([c, t]) => `<dt>${c}</dt><dd>${t}</dd>`).join('')}</dl><a class="acao" href="mundos/linux/">Treinar no Processo Órfão</a>`],
-  breve: ['Em breve', () => { const m = LISTA[sel], f = DESAFIOS[m.id], e = ENSINO[m.id]; return `<img class="grande" src="img/ilhas/${m.id}.webp?v=104" alt=""><p class="meio"><strong>${f.nome}</strong><br>${f.desc}</p><p class="meio">Vai ensinar: ${e.tema}.</p>`; }],
-  loja: ['Loja', () => '<img class="grande" src="img/hud/loja.webp?v=104" alt=""><p class="meio">A loja ainda está em construção.</p>'],
-  inventario: ['Inventário', () => '<img class="grande" src="img/hud/inventario.webp?v=104" alt=""><p class="meio">Sua mochila está vazia. O inventário ainda está em construção.</p>'],
+  aprender: ['Aprenda Programação', () => `<p>Cada mundo é uma matéria. Esta é a ordem para quem está começando do zero.</p><ol class="trilha">${TRILHA.map(id => { const m = MUNDOS.find(q => q.id === id), e = ENSINO[id], f = DESAFIOS[id]; return `<li><details ${id === LISTA[sel].id ? 'open' : ''}><summary><img src="img/ilhas/${id}.webp?v=105" alt="" loading="lazy"><span><b>${curto(m.nome)}</b><small>${e.tema}</small></span><em>${venceu(f) ? 'Libertado' : e.ja ? 'Já ensina' : f.url ? 'Jogável, aulas em breve' : 'Em breve'}</em></summary>${e.ja ? `<p><strong>Já dá para aprender:</strong> ${e.ja.join(', ')}.</p>` : ''}<ul>${e.aulas.map(a => `<li>${a}</li>`).join('')}</ul><p><strong>Prova final:</strong> ${e.prova}.</p></details></li>`; }).join('')}</ol><h3>Comandos do Linux</h3><p>São de verdade: funcionam em qualquer Linux e são a sua arma no Processo Órfão.</p><dl>${COMANDOS.map(([c, t]) => `<dt>${c}</dt><dd>${t}</dd>`).join('')}</dl><a class="acao" href="mundos/linux/">Treinar no Processo Órfão</a>`],
+  breve: ['Em breve', () => { const m = LISTA[sel], f = DESAFIOS[m.id], e = ENSINO[m.id]; return `<img class="grande" src="img/ilhas/${m.id}.webp?v=105" alt=""><p class="meio"><strong>${f.nome}</strong><br>${f.desc}</p><p class="meio">Vai ensinar: ${e.tema}.</p>`; }],
+  loja: ['Loja', () => '<img class="grande" src="img/hud/loja.webp?v=105" alt=""><p class="meio">A loja ainda está em construção.</p>'],
+  inventario: ['Inventário', () => '<img class="grande" src="img/hud/inventario.webp?v=105" alt=""><p class="meio">Sua mochila está vazia. O inventário ainda está em construção.</p>'],
 };
 const painel = $('#painel');
 function abrirPainel(id) { const [titulo, corpo] = PAINEIS[id]; $('#pTitulo').textContent = titulo; $('#pCorpo').innerHTML = corpo(); painel.dataset.tipo = id; atualizar(); painel.showModal(); painel.scrollTop = 0; }
@@ -49,7 +50,7 @@ painel.addEventListener('click', e => {
 painel.addEventListener('submit', e => { e.preventDefault(); const n = $('#iNome').value.trim().slice(0, 14); guardar('gdr.nome', n || 'Jogador'); atualizar(); painel.close(); });
 painel.addEventListener('input', e => {
   const { id, value, checked } = e.target;
-  if (id === 'cVolume') guardar('gdr.volume', value); else if (id === 'cCalmo') { guardar('gdr.calmo', checked ? '1' : '0'); raiz.classList.toggle('calmo', checked); }
+  if (id === 'cVolume') { guardar('gdr.volume', value); musica.mudarVolume(+value); } else if (id === 'cCalmo') { guardar('gdr.calmo', checked ? '1' : '0'); raiz.classList.toggle('calmo', checked); }
   else if (id === 'cTela') (checked ? raiz.requestFullscreen() : document.exitFullscreen()).catch(() => { e.target.checked = !checked; });
 });
 raiz.classList.toggle('calmo', calmo.matches); atualizar();
@@ -61,7 +62,7 @@ const els = LISTA.map((m, i) => {
   el.innerHTML = `<span class="aura"></span><span class="anel tras"></span><span class="flutua" style="animation-duration:${6 + i * 7 % 5 * .7}s;animation-delay:${-i * 1.7}s"><img alt="" draggable="false"></span><span class="anel"></span>`;
   $('#mundos').append(el); return el;
 });
-const baixar = i => { const im = els[i].querySelector('img'); if (!im.src) im.src = `img/ilhas/${LISTA[i].id}.webp?v=104`; };
+const baixar = i => { const im = els[i].querySelector('img'); if (!im.src) im.src = `img/ilhas/${LISTA[i].id}.webp?v=105`; };
 
 // ---- Mundo escolhido. Na placa e na grade, "Reino do Linux" vira "Linux".
 const curto = nome => nome.replace(/^(Reino|Terras|Territórios|Domínio|Região|Império) d[aeo]s? /, '').replace(/ (de|do) (Software|Código)$/, '');
@@ -115,7 +116,7 @@ addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar)
 
 function entrar(i) {
   if (zoom) return; const { id } = LISTA[i], { url } = DESAFIOS[id]; if (!url) return abrirPainel('breve'); // sem jogo ainda: diz o que vem aí
-  const abrir = () => { history.replaceState(null, '', `#${id}`); location.href = url; }; // o Voltar do navegador cai na mesma ilha
+  const abrir = () => { history.replaceState(null, '', `#${id}`); location.href = url; }; musica.parar(.8); // o Voltar do navegador cai na mesma ilha
   if (calmo.matches) return abrir();
   pos = posAlvo; zoom = { t: 0 }; raiz.classList.add('entrando'); els[i].classList.add('alvo'); setTimeout(abrir, 850);
 }
@@ -158,27 +159,30 @@ selecionar(0); enquadrar(); document.fonts?.ready.then(enquadrar); requestAnimat
 const historiaVista = () => { try { return localStorage.getItem(CHAVE_HISTORIA) === '1'; } catch { return false; } };
 async function historia(aoSair) {
   try {
-    const h = await import('./historia/historia.js?v=104');
+    const h = await import('./historia/historia.js?v=105');
     await h.contar({ aoSair() { try { guardar(CHAVE_HISTORIA, '1'); } catch { /* */ } aoSair?.(); } });
   } catch (e) { console.error(e); aoSair?.(); } // sem a história, o jogo abre do mesmo jeito
 }
-async function verHistoria() { painel.close(); $('#jogo').inert = true; await historia(() => { $('#jogo').inert = false; atualizar(); }); $('#menu button').focus({ preventScroll: true }); }
+async function verHistoria() { painel.close(); $('#jogo').inert = true; musica.parar(.5); await historia(() => { $('#jogo').inert = false; atualizar(); musica.tocar('mundos', 1.2); }); $('#menu button').focus({ preventScroll: true }); }
 
 // ---- Abertura: qualquer tecla, clique ou toque leva ao mapa (na primeira vez, passando pela história)
-const abertura = $('#abertura');
-if (raiz.classList.contains('sem-abertura')) { começar(); sincronizar(); }
+const abertura = $('#abertura'); { const v = parseFloat(ler('gdr.volume')); if (Number.isFinite(v)) musica.mudarVolume(v); }
+if (raiz.classList.contains('sem-abertura')) { começar(); sincronizar(); musica.tocar('mundos', 1.2); }
 else {
   $('#jogo').inert = true;
-  const mostrarMapa = () => { abertura.classList.add('sair'); $('#jogo').inert = false; começar(); setTimeout(() => { abertura.hidden = true; }, 750); };
+  musica.tocar('abertura'); let ouviu = false; // com o som preso pelo navegador, o primeiro toque liga a música e o segundo entra
+  const mostrarMapa = () => { musica.tocar('mundos', 1.2); abertura.classList.add('sair'); $('#jogo').inert = false; começar(); setTimeout(() => { abertura.hidden = true; }, 750); };
   const sair = () => {
+    if (!ouviu && musica.presa()) { ouviu = true; $('.tecla .pc').textContent = 'Press again to enter'; $('.tecla .tq').textContent = 'Toque de novo para entrar'; return; }
+    musica.parar(.8);
     removeEventListener('keydown', tecla); abertura.removeEventListener('click', sair);
     historiaVista() ? mostrarMapa() : historia(mostrarMapa);
   };
-  if (!historiaVista()) import('./historia/historia.js?v=104').then(h => h.preparar()).catch(() => {}); // já vai baixando enquanto a pessoa olha a abertura
+  if (!historiaVista()) import('./historia/historia.js?v=105').then(h => h.preparar()).catch(() => {}); // já vai baixando enquanto a pessoa olha a abertura
   const tecla = e => {
     if (e.ctrlKey || e.altKey || e.metaKey || /^(F\d+|Shift|Control|Alt|AltGraph|Meta|Dead)$/.test(e.key)) return; // deixa F5, F11 e atalhos em paz
     e.preventDefault(); sair();
   };
   addEventListener('keydown', tecla);
-  abertura.addEventListener('click', sair, { once: true });
+  abertura.addEventListener('click', sair);
 }

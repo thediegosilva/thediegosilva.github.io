@@ -2,8 +2,8 @@
 // Viu: certeza. Perdeu de vista: a certeza se espalha pelos caminhos possíveis, puxada pela direção da fuga e pelos hábitos.
 // Olhou e não achou: a chance dali cai e sobra para os outros lugares. É assim que ele chega ao armário certo por eliminação.
 // REGRA: nada aqui lê a posição do jogador, a não ser em viu(), chamado só quando os olhos dele alcançam.
-import { T, LARG, ALT } from './salas.js?v=104';
-import { AJUSTES } from './ajustes.js?v=104';
+import { T, LARG, ALT } from './salas.js?v=105';
+import { AJUSTES } from './ajustes.js?v=105';
 const K = AJUSTES.crenca, N = LARG * ALT, meio = k => ({ x: (k % LARG + 0.5) * T, z: (Math.floor(k / LARG) + 0.5) * T }), chave = p => Math.floor(p.z / T) * LARG + Math.floor(p.x / T);
 
 export class Crenca {

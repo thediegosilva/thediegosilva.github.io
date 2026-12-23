@@ -1,5 +1,5 @@
 // A CÚPULA: corrida e pulo com regras que o código do jogador muda. Sem tela: serve para o operário e para os testes.
-import { compilar, traduzir, Fim, LIMITE } from './compilar.js?v=104';
+import { compilar, traduzir, Fim, LIMITE } from './compilar.js?v=105';
 export const LARG = 0.62, ALTO = 0.92, NORMAL = { pulo: 2, velocidade: 5, gravidade: 30 }, FAIXA = { pulo: [0, 14], velocidade: [0, 14], gravidade: [-60, 60] }; const H = 1 / 120, lim = (v, a, b) => Math.max(a, Math.min(b, v)), nosso = t => Object.assign(new TypeError(t), { nosso: true });
 
 export class Mundo {

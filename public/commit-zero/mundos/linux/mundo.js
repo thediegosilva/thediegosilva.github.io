@@ -1,6 +1,6 @@
 // O MUNDO FÍSICO: circuitos de luz, objetos que se empurram e buracos que ficam. Tudo o que ele quebra continua quebrado.
-import { T, MAPA, LARG, ALT, SALAS, LAMPADAS, ARMARIOS, VAOS, FRAGMENTOS, SALVAMENTOS, PONTOS, donoDe } from './salas.js?v=104';
-import { AJUSTES as K } from './ajustes.js?v=104';
+import { T, MAPA, LARG, ALT, SALAS, LAMPADAS, ARMARIOS, VAOS, FRAGMENTOS, SALVAMENTOS, PONTOS, donoDe } from './salas.js?v=105';
+import { AJUSTES as K } from './ajustes.js?v=105';
 const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), meio = (c, l) => ({ x: (c + 0.5) * T, z: (l + 0.5) * T });
 const LADOS = [[0, -1], [0, 1], [-1, 0], [1, 0]], vago = (c, l) => MAPA[l]?.[c] === '.' && !!donoDe(c, l);
 const ocupadas = new Set([...ARMARIOS, ...FRAGMENTOS, ...SALVAMENTOS, ...Object.values(PONTOS), ...LAMPADAS.map(p => [p.c, p.l])].map(([c, l]) => l * LARG + c));

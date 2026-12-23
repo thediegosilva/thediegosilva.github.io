@@ -1,10 +1,10 @@
-import { Periferia, K } from './logica.js?v=104';
-import { CenaHacker } from './cena.js?v=104';
-import { MAPA, LARG, ALT, T, TERMINAIS, SAIDA, PILHAS } from './planta.js?v=104';
-import { FALAS, sortear } from './falas.js?v=104';
-import { Audio3D } from '../linux/audio.js?v=104';
-import { criarMenus } from '../menu/menu.js?v=104';
-import { criarAlavanca } from '../menu/alavanca.js?v=104';
+import { Periferia, K } from './logica.js?v=105';
+import { CenaHacker } from './cena.js?v=105';
+import { MAPA, LARG, ALT, T, TERMINAIS, SAIDA, PILHAS } from './planta.js?v=105';
+import { FALAS, sortear } from './falas.js?v=105';
+import { Audio3D } from '../linux/audio.js?v=105';
+import { criarMenus } from '../menu/menu.js?v=105';
+import { criarAlavanca } from '../menu/alavanca.js?v=105';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), toque = matchMedia('(pointer: coarse)').matches || Q.has('toque'); document.body.classList.toggle('toque', toque);
 const ler = k => { try { return localStorage.getItem(k); } catch { return null; } }, guardar = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* modo privado */ } };
@@ -30,7 +30,7 @@ if (cena) Promise.race([document.fonts?.load('700 84px "Barlow Condensed"'), new
 function avisar(t, classe = '', seg = 4) { $('aviso').textContent = t; $('aviso').className = classe; $('aviso').style.opacity = 1; fimAviso = performance.now() + seg * 1000; }
 function travar() { if (!toque) { try { $('jogo').requestPointerLock()?.catch?.(() => {}); } catch { /* segue sem travar */ } } }
 
-let chuva = null; const vozes = FALAS.map(f => [f.id, fetch(new URL(`falas/${f.id}.mp3?v=104`, import.meta.url)).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null)]); // baixa já no menu, para a primeira fala não atrasar
+let chuva = null; const vozes = FALAS.map(f => [f.id, fetch(new URL(`falas/${f.id}.mp3?v=105`, import.meta.url)).then(r => (r.ok ? r.arrayBuffer() : null)).catch(() => null)]); // baixa já no menu, para a primeira fala não atrasar
 function ligarSom() { som.iniciar(); som.pausar(false); if (!som.ctx || chuva) return; const s = som.fonteRuido(true), f = som.ctx.createBiquadFilter(), g = som.ctx.createGain(); f.type = 'highpass'; f.frequency.value = 2400; g.gain.value = 0.05; s.connect(f).connect(g).connect(som.mestre); s.start(); chuva = s;
   for (const [id, b] of vozes) b.then(b => b && som.ctx.decodeAudioData(b)).then(b => { if (b) som.gravados['fala_' + id] = b; }).catch(() => {}); }
 function continuar() { entrar(); if (jogo.invasao) abrirDeck(); else menus.lembrarMouse(avisar); }

@@ -1,8 +1,8 @@
 // O ESTRATEGISTA: a camada acima dos outros cérebros. Junta o que todos sabem, escolhe como caçar e monta um plano de várias etapas (GOAP).
 // Cada ação tem o que exige, o que deixa pronto e quanto custa. O planejador procura a sequência mais barata até o ataque:
 // preparar o terreno custa tempo, mas deixa o ataque mais barato. O valor de cada preparo vem do que ele APRENDEU sobre este jogador.
-import { T, LARG, VAOS, MAPA } from './salas.js?v=104';
-import { AJUSTES } from './ajustes.js?v=104';
+import { T, LARG, VAOS, MAPA } from './salas.js?v=105';
+import { AJUSTES } from './ajustes.js?v=105';
 const K = AJUSTES.estrategia, dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), meio = (c, l) => ({ x: (c + 0.5) * T, z: (l + 0.5) * T }), chave = p => Math.floor(p.z / T) * LARG + Math.floor(p.x / T);
 const F = { pista: 1, saida: 2, bloqueio: 4, semArmario: 8, semEstante: 16, escuro: 32, enganado: 64, posicao: 128, fim: 256 }, tem = (e, f) => (e & F[f]) !== 0;
 

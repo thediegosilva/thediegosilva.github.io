@@ -7,16 +7,16 @@
 <meta name="description" content="Pilote a nave e vença o Pato e o Doutor Insano.">
 <link rel="icon" href="assets/pato/boss1.png">
 <link rel="preload" as="image" href="assets/pato/cenario-1.webp">
-<link rel="stylesheet" href="estilo.css?v=104">
+<link rel="stylesheet" href="estilo.css?v=105">
 </head>
 <body>
-<script src="../../toque.js?v=104"></script>
-<script src="../../girar.js?v=104"></script>
+<script src="../../toque.js?v=105"></script>
+<script src="../../girar.js?v=105"></script>
 <div id="root"></div>
 <noscript>Este jogo precisa de JavaScript.</noscript>
 <script type="module">
 // O jogo é a cópia exata do portfólio. Aqui só se abre, guarda a vitória e volta ao mapa.
-import { startDuckGame } from './duck-game.js?v=104';
+import { startDuckGame } from './duck-game.js?v=105';
 const capa = new Image(); capa.src = './assets/pato/cenario-1.webp';
 await Promise.allSettled([document.fonts.load("600 12px 'JetBrains Mono'"), capa.decode()]);
 await window.telaPronta;

@@ -1,9 +1,9 @@
-import { AULAS, PROVA, COMANDOS } from './niveis.js?v=104';
-import { CenaCupula } from './cena.js?v=104';
-import { Audio3D } from '../linux/audio.js?v=104';
-import { criarEditor } from '../estudo/editor.js?v=104';
-import { criarCurso } from '../estudo/curso.js?v=104';
-import { criarMenus } from '../menu/menu.js?v=104';
+import { AULAS, PROVA, COMANDOS } from './niveis.js?v=105';
+import { CenaCupula } from './cena.js?v=105';
+import { Audio3D } from '../linux/audio.js?v=105';
+import { criarEditor } from '../estudo/editor.js?v=105';
+import { criarCurso } from '../estudo/curso.js?v=105';
+import { criarMenus } from '../menu/menu.js?v=105';
 
 const $ = id => document.getElementById(id), Q = new URLSearchParams(location.search), toque = matchMedia('(pointer: coarse)').matches || Q.has('toque'); document.body.classList.toggle('toque', toque);
 const som = new Audio3D(), FIM = AULAS.length, curso = criarCurso({ chave: 'javascript', AULAS, prova: 'Enfrentar o Sentinela', abrir: (i, k) => { abrir(i, k); entrar(); } }), NORMAL = { pulo: 2, velocidade: 5, gravidade: 30 };
@@ -23,7 +23,7 @@ try { cena = new CenaCupula($('jogo'), $('regua'), { leve: toque, quem }); } cat
 // ---- O mundo, num operário à parte. Um passo por quadro: só pede o próximo quando o anterior chegou.
 let operario, vivo = false, livre = true, esperou = 0, n = 0;
 function ligar() {
-  vivo = false; operario = new Worker(new URL('operario.js?v=104', import.meta.url), { type: 'module' }); operario.onerror = e => { console.error(e.message); avisar('O jogo não carregou. Recarregue a página.', 'erro'); };
+  vivo = false; operario = new Worker(new URL('operario.js?v=105', import.meta.url), { type: 'module' }); operario.onerror = e => { console.error(e.message); avisar('O jogo não carregou. Recarregue a página.', 'erro'); };
   operario.onmessage = ({ data: d }) => { vivo = true; if (d.n !== n) return; livre = true; esperou = 0; estado = d.e; estado.sent = rodando && !!nivel.mapa.sentinela; if (d.abriu) cena?.montar(estado, d.saida); else cena?.mostrar(estado); placar(); d.ev.forEach(evento); };
 }
 function pedir(m) { n++; livre = false; esperou = 0; operario.postMessage({ ...m, n }); }

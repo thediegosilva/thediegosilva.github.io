@@ -1,7 +1,7 @@
 // O CONSELHEIRO: em momentos de estratégia (nunca de reflexo) o Perseguidor conta o que sabe a uma IA online e recebe uma ideia.
 // Hoje o servidor tenta Gemini, Groq, OpenRouter e Cloudflare, nessa ordem, e usa o primeiro que responder.
 // O jogo não espera a resposta, confere se ela é possível e só então executa. Tudo o que é enviado são coisas que ELE sabe.
-import { AJUSTES } from './ajustes.js?v=104';
+import { AJUSTES } from './ajustes.js?v=105';
 const K = AJUSTES.ia, dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), n2 = v => Math.round(v * 100) / 100;
 
 export class Consultor {

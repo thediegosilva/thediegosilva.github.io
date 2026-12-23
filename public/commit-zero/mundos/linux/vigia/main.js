@@ -1,9 +1,9 @@
-import { Vigia, SEG_HORA, NOITES, NOMES } from './logica.js?v=104';
-import { CenaVigia } from './cena.js?v=104';
-import { SALAS, sala } from './planta.js?v=104';
-import { desenharMapa, atualizarMapa } from './mapa.js?v=104';
-import { Audio3D, SUSTO } from '../audio.js?v=104';
-import { criarMenus } from '../../menu/menu.js?v=104';
+import { Vigia, SEG_HORA, NOITES, NOMES } from './logica.js?v=105';
+import { CenaVigia } from './cena.js?v=105';
+import { SALAS, sala } from './planta.js?v=105';
+import { desenharMapa, atualizarMapa } from './mapa.js?v=105';
+import { Audio3D, SUSTO } from '../audio.js?v=105';
+import { criarMenus } from '../../menu/menu.js?v=105';
 
 const $ = id => document.getElementById(id), toque = matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('toque');
 document.body.classList.toggle('toque', toque);

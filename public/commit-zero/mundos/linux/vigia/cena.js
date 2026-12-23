@@ -2,12 +2,12 @@
 import * as THREE from '../../../vendor/three/three.module.js';
 import { GLTFLoader } from '../../../vendor/three/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '../../../vendor/three/libs/meshopt_decoder.module.js';
-import { SALAS, VIGIA, PORTA_X, PORTA_H, FRENTE, sala } from './planta.js?v=104';
-import { ladoDe } from './logica.js?v=104';
+import { SALAS, VIGIA, PORTA_X, PORTA_H, FRENTE, sala } from './planta.js?v=105';
+import { ladoDe } from './logica.js?v=105';
 
-const TAM = { 'vigia.glb?v=104': 2463392, '../bicudo.glb': 2989648, '../dog.glb?v=104': 3093264, 'rato.glb?v=104': 770228 };
+const TAM = { 'vigia.glb?v=105': 2463392, '../bicudo.glb': 2989648, '../dog.glb?v=105': 3093264, 'rato.glb?v=105': 770228 };
 // altura do modelo na tela, velocidade de andar e correr (m/s) e altura dos olhos para a câmera do susto
-const GENTE = { bicudo: { arq: '../bicudo.glb', escala: 2.75, anda: 1.5, corre: 3.5, susto: 1.15, luz: 13, face: 1.6 }, dog: { arq: '../dog.glb?v=104', escala: 2.1, anda: 1.35, passo: 1.38, corre: 3.4, susto: 1.1, luz: 3.4, face: 1.36, baixa: -0.7, dist: 0.7 }, rato: { arq: 'rato.glb?v=104', escala: 1, anda: 1.3, corre: 4.3, susto: 1, luz: 5, face: 1.32, dist: 1.12 } };
+const GENTE = { bicudo: { arq: '../bicudo.glb', escala: 2.75, anda: 1.5, corre: 3.5, susto: 1.15, luz: 13, face: 1.6 }, dog: { arq: '../dog.glb?v=105', escala: 2.1, anda: 1.35, passo: 1.38, corre: 3.4, susto: 1.1, luz: 3.4, face: 1.36, baixa: -0.7, dist: 0.7 }, rato: { arq: 'rato.glb?v=105', escala: 1, anda: 1.3, corre: 4.3, susto: 1, luz: 5, face: 1.32, dist: 1.12 } };
 // Escuridão: quanto menor, mais escuro. ceu = luz geral, lampada = luzes da sala, foco = luz da própria câmera.
 const CLARO = { camera: { ceu: 0.26, lampada: 0.5, foco: 9, brilho: 1.15 }, sala: { ceu: 0.2, lampada: 0.75, brilho: 1.15 } };
 const Q1 = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), E1 = new THREE.Euler(), rad = Math.PI / 180, mist = (a, b, k) => a + (b - a) * k, lim = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -52,7 +52,7 @@ export class CenaVigia {
   async carregar(aviso) {
     const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), lido = {}, total = Object.values(TAM).reduce((a, b) => a + b);
     const pega = a => L.loadAsync(a, e => { lido[a] = Math.min(e.loaded, TAM[a]); aviso(Object.values(lido).reduce((x, y) => x + y, 0) / total); });
-    const [casa, ...gente] = await Promise.all([pega('vigia.glb?v=104'), ...Object.values(GENTE).map(g => pega(g.arq))]);
+    const [casa, ...gente] = await Promise.all([pega('vigia.glb?v=105'), ...Object.values(GENTE).map(g => pega(g.arq))]);
     this.montarCasa(casa.scene); Object.keys(GENTE).forEach((id, i) => this.montarGente(id, gente[i]));
     this.montarPortas(); for (const o of Object.values(this.salas)) o.visible = true;
     this.render.compile(this.cena, this.olho);

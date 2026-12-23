@@ -1,5 +1,5 @@
 // Regras da Periferia, sem tela nem som: roda igual no navegador e nos testes.
-import { T, LARG, ALT, celula, alturaEm, INICIO, TERMINAIS, SAIDA, PILHAS, POSTES, CAIXAS_SOM, CAMERAS, RONDAS } from './planta.js?v=104';
+import { T, LARG, ALT, celula, alturaEm, INICIO, TERMINAIS, SAIDA, PILHAS, POSTES, CAIXAS_SOM, CAMERAS, RONDAS } from './planta.js?v=105';
 
 // Todos os números de dificuldade.
 export const K = {
