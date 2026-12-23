@@ -350,6 +350,7 @@ export function startDuckGame({
   bossSpriteUrl = `${import.meta.env?.BASE_URL ?? './'}assets/pato/crazyboss.png`,
   musicUrls = ['boss2.mp3', 'boss2.mp3', 'boss3.mp3'].map((f) => `${import.meta.env?.BASE_URL ?? './'}assets/pato/${f}`),
   bgVideoUrls = BG_VIDEOS.map((f) => `${import.meta.env?.BASE_URL ?? './'}assets/pato/${f}`),
+  bgPosterUrls = BG_VIDEOS.map((f) => `${import.meta.env?.BASE_URL ?? './'}assets/pato/${f.replace('.mp4', '.webp')}`),
   actorUrls = ACTORS.map((a) => `${import.meta.env?.BASE_URL ?? './'}assets/pato/${a.file}`),
   onExit,
 } = {}) {
@@ -461,6 +462,13 @@ export function startDuckGame({
     return im;
   });
 
+  // primeiro quadro de cada cenário, em imagem: aparece até o vídeo chegar (ou se ele falhar)
+  const bgPosters = bgPosterUrls.map((src) => {
+    const im = new Image();
+    im.src = src;
+    return im;
+  });
+
   /* ---------- cenários em vídeo: desenhados no canvas, atrás de tudo ---------- */
   const bgVids = bgVideoUrls.map((src, i) => {
     const v = document.createElement('video');
@@ -567,7 +575,9 @@ export function startDuckGame({
 
   // cur = cenário atual; prev = o que está saindo durante a fusão (mix 0 -> 1)
   const bg = { cur: -1, prev: -1, mix: 1, fade: 0, camX: 0, camY: 0 };
-  const vidReady = (v) => v && v.readyState >= 2 && v.videoWidth > 0;
+  const vidReady = (v) => v && !v.error && v.readyState >= 2 && v.videoWidth > 0;
+  /** o que desenhar no cenário i: o vídeo ou, enquanto ele não está pronto, a imagem */
+  const sceneSource = (i) => (vidReady(bgVids[i]) ? bgVids[i] : bgPosters[i]?.naturalWidth && bgPosters[i].complete ? bgPosters[i] : null);
   function playVid(i) {
     const v = bgVids[i];
     if (!v) return;
@@ -1955,6 +1965,8 @@ export function startDuckGame({
     bx.setTransform(1, 0, 0, 1, 0, 0);
     bx.fillStyle = '#0a0614';
     bx.fillRect(0, 0, bgCanvas.width, bgCanvas.height);
+    // imagem ainda baixando: só o fundo escuro. O desenho provisório fica para quando nem ela carregar
+    if (bgPosters[bg.cur] && !bgPosters[bg.cur].complete) return;
     // cenários 1→5→1: céu muda de paleta continuamente
     const total = SCENES.length * SCENE_TIME;
     const tt = (state.t % total) / SCENE_TIME;
@@ -1985,8 +1997,8 @@ export function startDuckGame({
   }
 
   function drawVideo(v, alpha) {
-    const vw = v.videoWidth;
-    const vh = v.videoHeight;
+    const vw = v.videoWidth || v.naturalWidth;
+    const vh = v.videoHeight || v.naturalHeight;
     const sc = Math.max(W / vw, H / vh) * BG_OVERSCAN;
     const dw = vw * sc;
     const dh = vh * sc;
@@ -1998,12 +2010,12 @@ export function startDuckGame({
     bx.drawImage(v, x, y, dw, dh);
     bx.globalAlpha = 1;
   }
-  /** desenha o cenário em vídeo; devolve false se nenhum vídeo carregou (usa o desenho provisório) */
+  /** desenha o cenário em vídeo; devolve false se nem vídeo nem imagem carregaram */
   function drawVideoScene() {
-    const cur = bgVids[bg.cur];
-    const prev = bg.prev >= 0 ? bgVids[bg.prev] : null;
-    const curOk = vidReady(cur);
-    const prevOk = vidReady(prev);
+    const cur = sceneSource(bg.cur);
+    const prev = bg.prev >= 0 ? sceneSource(bg.prev) : null;
+    const curOk = !!cur;
+    const prevOk = !!prev;
     if (!curOk && !prevOk) return false;
     if (prevOk) drawVideo(prev, 1);
     if (curOk) drawVideo(cur, prevOk ? bg.mix : 1);
